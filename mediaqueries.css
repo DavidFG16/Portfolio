@@ -20,9 +20,9 @@
 }
 
 /* ===========================
-   RESPONSIVE: below the orbit breakpoint (rail -> pill)
+   RESPONSIVE: rail -> pill (the rail needs side room next to the loop)
    =========================== */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .stage-rail {
     display: none;
   }

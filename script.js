@@ -702,7 +702,7 @@ const LoopScene = (() => {
     const cy = y + photo.offsetHeight / 2;
     const s = Math.min(
       (visual.offsetHeight * 0.98) / (LOOP_NATIVE_H * geo.k),
-      (geo.vw * 0.98) / (LOOP_NATIVE_W * geo.k),
+      (geo.vw * 0.86) / (LOOP_NATIVE_W * geo.k),
       1.6
     );
     return { x: cx - geo.cx, y: cy - geo.cy, s };
@@ -833,7 +833,7 @@ const LoopScene = (() => {
     ScrollTrigger.create({
       trigger: section,
       start: 'top 45%',
-      end: () => tl.scrollTrigger.end,
+      end: () => tl.scrollTrigger.end + window.innerHeight * 0.5,
       onToggle: (self) => stage.classList.toggle(mode, self.isActive),
     });
   }
@@ -1077,6 +1077,7 @@ const LoopScene = (() => {
 
     setChip = bindOrbitNav(section, tl, cleanups);
     bindFocusJump(cards, tl, cleanups);
+    labelMode(section, tl, 'labels-off');
 
     // Clicking a satellite card brings it to the center
     cards.forEach((card, i) => {
@@ -1270,7 +1271,7 @@ const LoopScene = (() => {
         duration: 0.8,
         stagger: 0.08,
         ease: 'power3.out',
-        scrollTrigger: { trigger: header, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: header, start: 'top 92%', once: true },
       });
     });
 
@@ -1287,13 +1288,13 @@ const LoopScene = (() => {
       els.forEach((el, i) => {
         const dir = i % 2 === 0 ? -1 : 1;
         gsap.from(el, {
-          x: dir * 36,
-          y: 40,
-          rotation: dir * 3,
+          x: dir * 16,
+          y: 36,
+          rotation: dir * 2,
           opacity: 0,
           duration: 0.9,
           ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 94%', once: true },
         });
       });
     });
@@ -1351,7 +1352,10 @@ const LoopScene = (() => {
     const mm = gsap.matchMedia();
     mm.add(
       {
+        // `motion` and `reduce` are complementary so the callback always runs
+        // (matchMedia only fires it when at least one condition matches).
         orbit: '(min-width: 1024px) and (min-height: 780px)',
+        motion: '(prefers-reduced-motion: no-preference)',
         reduce: '(prefers-reduced-motion: reduce)',
       },
       (ctx) => {
