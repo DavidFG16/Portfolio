@@ -995,11 +995,11 @@ main:focus {
 .tile::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: 0;
   z-index: 3;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(165, 243, 252, 0.75), rgba(167, 139, 250, 0.35) 35%, transparent 65%);
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(186, 246, 253, 0.95), rgba(167, 139, 250, 0.45) 35%, transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
