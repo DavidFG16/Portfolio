@@ -533,7 +533,11 @@
     }
   }
 
-  function openShell({ withHelp = true } = {}) {
+  // On touch screens, focusing the input would pop the virtual keyboard over
+  // the sheet; focus the dialog instead and let the user tap the prompt.
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  function openShell({ withHelp = true, focusInput = true } = {}) {
     if (!els.cli) return;
     if (shell.open) {
       els.input.focus({ preventScroll: true });
@@ -549,7 +553,7 @@
       push({ type: 'text', key: 'termWelcome', cls: 'cli-ok' });
       if (withHelp) push({ type: 'help' });
     }
-    els.input.focus({ preventScroll: true });
+    (focusInput ? els.input : els.cli).focus({ preventScroll: true });
   }
 
   function closeShell(restoreFocus = true) {
@@ -621,11 +625,17 @@
       const btn = e.target.closest('[data-run]');
       if (!btn) return;
       runCommand(btn.dataset.run);
-      if (shell.open) els.input.focus({ preventScroll: true });
+      if (shell.open && finePointer) els.input.focus({ preventScroll: true });
     });
 
     if (els.close) els.close.addEventListener('click', () => closeShell());
-    if (els.toggle) els.toggle.addEventListener('click', () => (shell.open ? closeShell() : openShell()));
+    if (els.toggle) {
+      els.toggle.addEventListener('click', (e) => {
+        if (shell.open) closeShell();
+        // e.detail === 0 → activated from the keyboard
+        else openShell({ focusInput: finePointer || e.detail === 0 });
+      });
+    }
 
     // The idle prompt at the end of the hero boot is live too.
     if (els.heroForm && els.heroInput) {

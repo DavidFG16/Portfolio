@@ -437,6 +437,7 @@
   }
   .cli-body {
     height: min(420px, 62vh);
+    height: min(420px, 62dvh);
     padding: 12px 14px 14px;
     font-size: 13px;
   }
