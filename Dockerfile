@@ -12,6 +12,7 @@ COPY style.css /usr/share/nginx/html/
 COPY mediaqueries.css /usr/share/nginx/html/
 COPY script.js /usr/share/nginx/html/
 COPY i18n.js /usr/share/nginx/html/
+COPY terminal.js /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 
 # Expose HTTP port
