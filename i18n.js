@@ -97,6 +97,24 @@ const translations = {
     // Footer
     footerText: '© 2025 David Gamboa. All Rights Reserved.',
     footerWhatsApp: 'Contact me on WhatsApp',
+
+    // Bento / new UI (redesign)
+    skipLink: 'Skip to content',
+    ariaLangToggle: 'Toggle language',
+    ariaMenu: 'Menu',
+    ariaBackToTop: 'Back to top',
+    statExperience: 'Experiences',
+    statProjects: 'Projects',
+    statSkills: 'Technologies',
+    bentoNowLabel: 'Currently at',
+    bentoTimeLabel: 'Local time',
+    bentoTimeZone: 'Colombia · GMT−5',
+    bentoStackCount: 'technologies',
+    bentoLinksLabel: 'Find me online',
+    bentoCvLabel: 'Résumé',
+    bentoCvDesc: 'PDF in your selected language',
+    projScrollHint: 'Scroll to explore',
+    contactDirect: 'Or reach me directly',
   },
 
   es: {
@@ -194,5 +212,23 @@ const translations = {
     // Footer
     footerText: '© 2026 David Gamboa. Todos los derechos reservados.',
     footerWhatsApp: 'Contáctame por WhatsApp',
+
+    // Bento / nueva UI (rediseño)
+    skipLink: 'Saltar al contenido',
+    ariaLangToggle: 'Cambiar idioma',
+    ariaMenu: 'Menú',
+    ariaBackToTop: 'Volver arriba',
+    statExperience: 'Experiencias',
+    statProjects: 'Proyectos',
+    statSkills: 'Tecnologías',
+    bentoNowLabel: 'Actualmente en',
+    bentoTimeLabel: 'Hora local',
+    bentoTimeZone: 'Colombia · GMT−5',
+    bentoStackCount: 'tecnologías',
+    bentoLinksLabel: 'Encuéntrame en línea',
+    bentoCvLabel: 'Hoja de vida',
+    bentoCvDesc: 'PDF en el idioma seleccionado',
+    projScrollHint: 'Desplázate para explorar',
+    contactDirect: 'O escríbeme directamente',
   },
 };
