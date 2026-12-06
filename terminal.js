@@ -474,7 +474,7 @@
       const target = (parts[1] || '').replace(/^[~./]+/, '').replace(/\/$/, '').toLowerCase();
       cmd = target ? ALIASES[target] || target : 'top';
       if (!SECTIONS[cmd] && cmd !== 'top') {
-        push({ type: 'raw', text: `cd: no such file or directory: ${parts[1]}`, cls: 'cli-err' });
+        push({ type: 'text', key: 'termCdError', vars: { dir: parts[1] }, cls: 'cli-err' });
         return;
       }
     }
