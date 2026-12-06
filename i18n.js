@@ -132,6 +132,7 @@ const translations = {
     termLangSet: 'language set to {lang}',
     termLangUsage: 'usage: lang en | es',
     termNotFound: "command not found: {cmd} — type 'help'",
+    termCdError: 'cd: no such file or directory: {dir}',
     termSudo: "nice try, no root here. Try 'contact' instead.",
 
     // Section extras
@@ -280,6 +281,7 @@ const translations = {
     termLangSet: 'idioma cambiado a {lang}',
     termLangUsage: 'uso: lang en | es',
     termNotFound: "comando no encontrado: {cmd} — escribe 'help'",
+    termCdError: 'cd: no existe el archivo o directorio: {dir}',
     termSudo: "buen intento, aquí no hay root. Prueba 'contact'.",
 
     // Extras de secciones
