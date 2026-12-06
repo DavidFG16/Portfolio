@@ -97,6 +97,26 @@ const translations = {
     // Footer
     footerText: '© 2025 David Gamboa. All Rights Reserved.',
     footerWhatsApp: 'Contact me on WhatsApp',
+
+    // DevOps infinity loop
+    stagePlan: 'Plan',
+    stageCode: 'Code',
+    stageBuild: 'Build',
+    stageTest: 'Test',
+    stageRelease: 'Release',
+    stageDeploy: 'Deploy',
+    stageOperate: 'Operate',
+    stageMonitor: 'Monitor',
+    loopDev: 'Dev',
+    loopOps: 'Ops',
+    railLabel: 'DevOps lifecycle',
+    heroName: 'David Gamboa',
+    heroScrollCue: 'Scroll to run the loop',
+
+    // Accessibility labels
+    langToggle: 'Toggle language',
+    menuLabel: 'Menu',
+    backToTop: 'Back to top',
   },
 
   es: {
@@ -194,5 +214,25 @@ const translations = {
     // Footer
     footerText: '© 2026 David Gamboa. Todos los derechos reservados.',
     footerWhatsApp: 'Contáctame por WhatsApp',
+
+    // DevOps infinity loop
+    stagePlan: 'Planear',
+    stageCode: 'Codificar',
+    stageBuild: 'Construir',
+    stageTest: 'Probar',
+    stageRelease: 'Liberar',
+    stageDeploy: 'Desplegar',
+    stageOperate: 'Operar',
+    stageMonitor: 'Monitorear',
+    loopDev: 'Dev',
+    loopOps: 'Ops',
+    railLabel: 'Ciclo de vida DevOps',
+    heroName: 'David Gamboa',
+    heroScrollCue: 'Desplázate para recorrer el ciclo',
+
+    // Accessibility labels
+    langToggle: 'Cambiar idioma',
+    menuLabel: 'Menú',
+    backToTop: 'Volver arriba',
   },
 };

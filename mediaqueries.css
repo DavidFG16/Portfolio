@@ -3,12 +3,11 @@
    =========================== */
 @media (max-width: 1200px) {
   :root {
-    --fs-hero: clamp(2.2rem, 5vw, 3.5rem);
-    --fs-4xl: 2.25rem;
+    --fs-4xl: 2.4rem;
   }
 
   .about-content {
-    gap: 40px;
+    gap: 36px;
   }
 
   .projects-grid {
@@ -21,31 +20,24 @@
 }
 
 /* ===========================
+   RESPONSIVE: below the orbit breakpoint (rail -> pill)
+   =========================== */
+@media (max-width: 1023px) {
+  .stage-rail {
+    display: none;
+  }
+
+  .stage-pill {
+    display: inline-flex;
+  }
+}
+
+/* ===========================
    RESPONSIVE: 900px
    =========================== */
 @media (max-width: 900px) {
   :root {
-    --section-padding: 80px 0;
-  }
-
-  /* Hero Section */
-  .hero-content {
-    flex-direction: column-reverse;
-    justify-content: center;
-    gap: 40px;
-    padding-top: 40px;
-  }
-
-  .hero-text-container {
-    text-align: center;
-  }
-
-  .hero-badge {
-    margin: 0 auto 28px;
-  }
-
-  .hero-buttons {
-    justify-content: center;
+    --section-padding: 96px 0;
   }
 
   /* Navigation */
@@ -60,15 +52,7 @@
   /* About */
   .about-content {
     grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .about-text {
-    order: 1;
-  }
-
-  .about-icon-grid {
-    order: 2;
+    gap: 28px;
   }
 
   /* Projects */
@@ -81,15 +65,11 @@
   .project-card {
     max-width: 100%;
     flex: 1 1 100%;
-  }
-
-  .project-card {
     padding: 28px;
   }
 
   .project-title {
     font-size: var(--fs-lg);
-    word-wrap: break-word;
     overflow-wrap: break-word;
   }
 
@@ -107,7 +87,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-items: center;
-    gap: 20px;
+    gap: 18px;
   }
 
   .pipeline-connector {
@@ -115,7 +95,9 @@
   }
 
   .pipeline-step {
-    padding: 24px 20px;
+    width: 100%;
+    max-width: none;
+    padding: 26px 18px 22px;
   }
 
   /* Timeline */
@@ -147,21 +129,65 @@
 }
 
 /* ===========================
+   RESPONSIVE: 700px (phones) — smaller backdrop loop
+   =========================== */
+@media (max-width: 700px) {
+  #loop-stage {
+    --loop-w: 100vw;
+    --loop-cy: 50%;
+  }
+
+  .loop-labels,
+  .loop-watermark {
+    display: none;
+  }
+
+  .loop-flow {
+    animation: none;
+  }
+
+  .orb {
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+  }
+
+  .orb-core {
+    inset: 4px;
+  }
+
+  #hero {
+    --hero-visual-h: clamp(190px, 27vh, 240px);
+    padding-bottom: 72px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+}
+
+/* ===========================
    RESPONSIVE: 600px
    =========================== */
 @media (max-width: 600px) {
   :root {
-    --section-padding: 60px 0;
+    --section-padding: 84px 0;
     --fs-4xl: 1.875rem;
     --fs-3xl: 1.5rem;
   }
 
+  .container,
   .hero-content {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .hero-title {
     letter-spacing: -1px;
+  }
+
+  .hero-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
   }
 
   .hero-subtitle {
@@ -172,6 +198,7 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
+    width: 100%;
   }
 
   .hero-buttons a {
@@ -180,22 +207,33 @@
     text-align: center;
   }
 
-  .hero-image-container {
-    max-width: 280px;
+  .section-header {
+    margin-bottom: 36px;
   }
 
-  .scroll-line {
-    height: 30px;
+  .section-title {
+    font-size: var(--fs-3xl);
   }
 
-  /* About icons */
+  .section-subtitle {
+    font-size: var(--fs-base);
+  }
+
+  /* About */
+  .about-text {
+    padding: 26px 22px;
+  }
+
+  .about-text p {
+    font-size: var(--fs-base);
+  }
+
   .about-icon-grid {
-    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
 
   .about-icon-card {
-    padding: 20px 16px;
+    padding: 20px 14px;
   }
 
   /* Skills */
@@ -204,24 +242,14 @@
     gap: 16px;
   }
 
+  .skill-category {
+    padding: 24px 18px;
+  }
+
   /* Behind the Scenes */
   .pipeline-flow {
     grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 16px;
-  }
-
-  .skill-category {
-    padding: 24px 20px;
-  }
-
-  /* Section headers */
-  .section-header {
-    margin-bottom: 40px;
-  }
-
-  .section-title {
-    font-size: var(--fs-3xl);
+    gap: 14px;
   }
 
   /* Timeline */
@@ -240,21 +268,26 @@
   }
 
   .timeline-card {
-    padding: 20px;
+    padding: 22px 20px;
   }
 
   /* Contact form */
   .contact-form {
-    padding: 24px;
+    padding: 24px 20px;
   }
 
   /* Project cards */
   .project-card {
-    padding: 24px;
+    padding: 24px 20px;
   }
 
   .project-title {
     font-size: var(--fs-lg);
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 18px;
   }
 }
 
@@ -262,13 +295,11 @@
    RESPONSIVE: 400px (small phones)
    =========================== */
 @media (max-width: 400px) {
-  .about-icon-grid {
-    grid-template-columns: 1fr;
-  }
-
-
-
   .nav-logo {
     font-size: var(--fs-lg);
+  }
+
+  .about-icon-card p {
+    font-size: var(--fs-xs);
   }
 }
