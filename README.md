@@ -133,7 +133,15 @@ chmod +x scripts/deploy.sh
 
 ## 🌐 Custom Domain
 
-The Nginx configuration uses `server_name _` so it accepts requests on any domain out of the box. To connect a custom domain, just point a DNS **A record** to your server's public IP, with no server-side changes needed.
+The live site is served at **[davidgamboadevops.com](https://davidgamboadevops.com)** via **GitHub Pages**, with DNS managed in **Cloudflare**. The `CNAME` file at the repo root tells GitHub Pages which custom domain to serve.
+
+| Type    | Name  | Value                                                              |
+|---------|-------|--------------------------------------------------------------------|
+| `A`     | `@`   | `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153` |
+| `AAAA`  | `@`   | `2606:50c0:8000::153` · `2606:50c0:8001::153` · `2606:50c0:8002::153` · `2606:50c0:8003::153` |
+| `CNAME` | `www` | `davidfg16.github.io`                                              |
+
+For self-hosted deployments (Docker image), the Nginx configuration uses `server_name _`, so it accepts requests on any domain out of the box. Just point a DNS **A record** to your server's public IP.
 
 ---
 
