@@ -11,7 +11,8 @@
   --fg: #d6dde6;
   --fg-strong: #f1f5f9;
   --fg-dim: #8d99a6;
-  --fg-faint: #586472;
+  --fg-faint: #586472; /* decorative only */
+  --fg-mute: #75828f; /* >= 4.5:1 on panels */
   --green: #5af78e;
   --green-ink: #04140a;
   --cyan: #57c7ff;
@@ -831,7 +832,7 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   outline: none;
 }
 .live-input::placeholder {
-  color: var(--fg-faint);
+  color: var(--fg-mute);
   opacity: 1;
 }
 .live-cursor {
@@ -1925,7 +1926,7 @@ html[lang="es"] .lang-opt[data-lang="es"] {
 }
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: var(--fg-faint);
+  color: var(--fg-mute);
   opacity: 1;
 }
 .form-group input:focus,
@@ -2201,6 +2202,9 @@ html[lang="es"] .lang-opt[data-lang="es"] {
 }
 .cli[hidden] {
   display: none;
+}
+.cli:focus {
+  outline: none;
 }
 .cli-window {
   background: rgba(9, 13, 19, 0.97);
