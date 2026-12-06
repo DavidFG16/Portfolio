@@ -1,196 +1,168 @@
 /* ===========================
-   PARTICLE SYSTEM
+   CORE — smooth scroll, navigation, i18n, contact form, CV
+   (terminal-specific effects live in terminal.js)
    =========================== */
-class ParticleSystem {
-  constructor(canvas) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
-    this.particles = [];
-    this.mouseX = 0;
-    this.mouseY = 0;
-    this.resize();
-    this.init();
-    this.bindEvents();
-    this.animate();
-  }
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  resize() {
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
-  }
+/* ===========================
+   SMOOTH SCROLL (Lenis driven by the GSAP ticker)
+   =========================== */
+let lenis = null;
 
-  init() {
-    const count = Math.min(80, Math.floor((this.canvas.width * this.canvas.height) / 15000));
-    this.particles = [];
-    for (let i = 0; i < count; i++) {
-      this.particles.push({
-        x: Math.random() * this.canvas.width,
-        y: Math.random() * this.canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 2 + 0.5,
-        opacity: Math.random() * 0.5 + 0.1,
-      });
-    }
-  }
+function getNavOffset() {
+  const nav = document.getElementById('navbar');
+  return -((nav ? nav.offsetHeight : 56) + 16);
+}
 
-  bindEvents() {
-    window.addEventListener('resize', () => {
-      this.resize();
-      this.init();
-    });
-    window.addEventListener('mousemove', (e) => {
-      this.mouseX = e.clientX;
-      this.mouseY = e.clientY;
-    });
-  }
+// Scrolls to a selector / element (or the top of the page for '#hero' / 0).
+function scrollToTarget(target) {
+  const el = typeof target === 'string' ? document.querySelector(target) : target;
+  const toTop = target === 0 || (el && el.id === 'hero');
+  if (!toTop && !el) return;
 
-  animate() {
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
-    this.particles.forEach((p, i) => {
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0) p.x = this.canvas.width;
-      if (p.x > this.canvas.width) p.x = 0;
-      if (p.y < 0) p.y = this.canvas.height;
-      if (p.y > this.canvas.height) p.y = 0;
-
-      this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      this.ctx.fillStyle = `rgba(0, 212, 255, ${p.opacity})`;
-      this.ctx.fill();
-
-      for (let j = i + 1; j < this.particles.length; j++) {
-        const p2 = this.particles[j];
-        const dx = p.x - p2.x;
-        const dy = p.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 150) {
-          this.ctx.beginPath();
-          this.ctx.moveTo(p.x, p.y);
-          this.ctx.lineTo(p2.x, p2.y);
-          this.ctx.strokeStyle = `rgba(0, 212, 255, ${0.08 * (1 - dist / 150)})`;
-          this.ctx.lineWidth = 0.5;
-          this.ctx.stroke();
-        }
-      }
-
-      const dx = p.x - this.mouseX;
-      const dy = p.y - this.mouseY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 120) {
-        const force = (120 - dist) / 120;
-        p.x += dx * force * 0.02;
-        p.y += dy * force * 0.02;
-      }
-    });
-
-    requestAnimationFrame(() => this.animate());
+  // Numeric target: Lenis also applies CSS scroll-padding to element targets,
+  // so passing a number keeps the offset exact across Lenis versions.
+  const y = toTop ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY + getNavOffset());
+  if (lenis) {
+    lenis.scrollTo(y, { duration: 1.2, immediate: prefersReducedMotion });
+  } else {
+    window.scrollTo({ top: y, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   }
 }
 
-/* ===========================
-   SCROLL ANIMATIONS
-   =========================== */
-function initScrollAnimations() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    },
-    {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px',
-    }
-  );
+function initSmoothScroll() {
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // exponential ease-out
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: !prefersReducedMotion,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+    });
+    window.lenis = lenis; // used by tooling (screenshots) and terminal.js
 
-  document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-    observer.observe(el);
+    if (window.gsap && window.ScrollTrigger) {
+      // One clock for everything: Lenis is advanced by GSAP's ticker.
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  }
+
+  // Delegated anchor handling (nav, mobile menu, hero buttons, skip link…)
+  document.addEventListener('click', (e) => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    scrollToTarget(target);
+    // Move keyboard context to the section without jumping.
+    if (target.id !== 'hero') {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
   });
 }
 
 /* ===========================
-   NAVBAR
+   NAVBAR STATE, SCROLL PROGRESS, BACK TO TOP
    =========================== */
 function initNavbar() {
   const navbar = document.getElementById('navbar');
-  const scrollProgress = document.getElementById('scroll-progress');
+  const progress = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+  let ticking = false;
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-
-    // Update scroll progress bar
-    if (scrollProgress) {
-      const scrollTop = window.scrollY;
+  const update = () => {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 50);
+    if (backToTop) backToTop.classList.toggle('visible', y > 400);
+    if (progress) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      scrollProgress.style.width = scrollPercent + '%';
+      const ratio = docHeight > 0 ? Math.min(1, y / docHeight) : 0;
+      progress.style.transform = `scaleX(${ratio})`;
     }
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  update();
+}
+
+function initBackToTop() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.5, immediate: prefersReducedMotion });
+    } else {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+    const logo = document.querySelector('.nav-logo');
+    if (logo) logo.focus({ preventScroll: true });
   });
 }
 
 /* ===========================
    MOBILE MENU
    =========================== */
-function toggleMobileMenu() {
+function toggleMobileMenu(force) {
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
-  hamburger.classList.toggle('active');
-  mobileMenu.classList.toggle('active');
-  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-}
+  if (!hamburger || !mobileMenu) return;
 
-/* ===========================
-   SMOOTH SCROLL (Lenis)
-   =========================== */
-let lenis;
-
-function initSmoothScroll() {
-  // Initialize Lenis for buttery smooth momentum scrolling
-  lenis = new Lenis({
-    duration: 1.2,          // Duration of the scroll animation (seconds)
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential easing for natural feel
-    orientation: 'vertical',
-    gestureOrientation: 'vertical',
-    smoothWheel: true,
-    wheelMultiplier: 1,
-    touchMultiplier: 2,
-  });
-
-  // Connect Lenis to requestAnimationFrame loop
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
+  const open = typeof force === 'boolean' ? force : !mobileMenu.classList.contains('active');
+  hamburger.classList.toggle('active', open);
+  mobileMenu.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', String(open));
+  mobileMenu.inert = !open;
+  if (!open) mobileMenu.setAttribute('inert', '');
+  else mobileMenu.removeAttribute('inert');
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (lenis) {
+    if (open) lenis.stop();
+    else lenis.start();
   }
-  requestAnimationFrame(raf);
+  if (open) {
+    const first = mobileMenu.querySelector('a');
+    if (first) first.focus({ preventScroll: true });
+  }
+}
+window.toggleMobileMenu = toggleMobileMenu;
 
-  // Handle anchor link clicks using Lenis scrollTo
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const href = this.getAttribute('href');
+function initMobileMenu() {
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (!hamburger || !mobileMenu) return;
 
-      // Ignore empty hashes (like Download CV button)
-      if (href === '#') return;
-
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        lenis.scrollTo(target, {
-          offset: -80,       // Offset for the fixed navbar
-          duration: 1.2,     // Matches global duration
-        });
-      }
-    });
+  hamburger.addEventListener('click', () => toggleMobileMenu());
+  // Close first (restarts Lenis) so the delegated anchor handler can scroll.
+  mobileMenu.querySelectorAll('a[href^="#"]').forEach((a) =>
+    a.addEventListener('click', () => toggleMobileMenu(false))
+  );
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960 && mobileMenu.classList.contains('active')) toggleMobileMenu(false);
   });
 }
 
@@ -256,7 +228,7 @@ function initContactForm() {
     }).catch(function(error) {
       console.error("Email sending failed");
       console.error("Error details:", error);
-      
+
       // Error Feedback
       toast.textContent = t.contactToastError || "✕ Something went wrong. Please try again.";
       toast.classList.add('error');
@@ -268,25 +240,43 @@ function initContactForm() {
       }, 4000);
     }).finally(function() {
       // Restore Button State
-      submitBtn.textContent = t.contactBtn || 'Send Message';
+      const tNow = translations[typeof currentLang !== 'undefined' ? currentLang : lang] || t;
+      submitBtn.textContent = tNow.contactBtn || 'Send Message';
       submitBtn.disabled = false;
     });
   });
 }
 
 /* ===========================
-  OPEN CV
-  =========================== */
+   OPEN CV (language-aware)
+   =========================== */
+function getSavedLang() {
+  try {
+    return localStorage.getItem('portfolio-lang') || (typeof currentLang !== 'undefined' ? currentLang : 'en');
+  } catch (err) {
+    return typeof currentLang !== 'undefined' ? currentLang : 'en';
+  }
+}
+
+function getCvFileName(lang) {
+  return lang === 'es' ? 'CV-Español.pdf' : 'CV-English.pdf';
+}
+
+// Opens the CV that matches the current language; returns the file name.
+function openCV() {
+  const fileName = getCvFileName(getSavedLang());
+  window.open(`./assets/${fileName}`, '_blank', 'noopener,noreferrer');
+  return fileName;
+}
+window.openCV = openCV;
+
 function initDownloadCV() {
   const btn = document.getElementById('cv-download-btn');
   if (!btn) return;
 
   btn.addEventListener('click', (e) => {
     e.preventDefault();
-    const lang = localStorage.getItem('portfolio-lang') || 'en';
-    const fileName = lang === 'es' ? 'CV-Español.pdf' : 'CV-English.pdf';
-
-    window.open(`./assets/${fileName}`, '_blank', 'noopener,noreferrer');
+    openCV();
   });
 }
 
@@ -296,9 +286,9 @@ function initDownloadCV() {
 let currentLang = 'en';
 
 function setLanguage(lang) {
-  currentLang = lang;
   const t = translations[lang];
   if (!t) return;
+  currentLang = lang;
 
   // Update html lang attribute
   document.documentElement.lang = lang;
@@ -327,29 +317,58 @@ function setLanguage(lang) {
     }
   });
 
-  // Update label
+  // Tooltips and accessible names
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-title');
+    if (t[key]) el.title = t[key];
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria-label');
+    if (t[key]) el.setAttribute('aria-label', t[key]);
+  });
+
+  // Update label (legacy hook, if present)
   const label = document.getElementById('lang-label');
   if (label) {
     label.textContent = lang.toUpperCase();
   }
 
-  // Persist
-  localStorage.setItem('portfolio-lang', lang);
+  // Keep the CV link pointing at the right PDF (middle-click / no-JS)
+  const cvBtn = document.getElementById('cv-download-btn');
+  if (cvBtn) cvBtn.setAttribute('href', `./assets/${getCvFileName(lang)}`);
 
-  // Add transition class for smooth text change
+  // Persist
+  try {
+    localStorage.setItem('portfolio-lang', lang);
+  } catch (err) {
+    /* storage unavailable (private mode) — language still applied */
+  }
+
+  // Short CRT flicker on switch
   document.body.classList.add('lang-transitioning');
   setTimeout(() => {
     document.body.classList.remove('lang-transitioning');
   }, 400);
+
+  // Let terminal.js re-render generated text (boot line, shell log…)
+  document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
 }
 
 function toggleLanguage() {
   const newLang = currentLang === 'en' ? 'es' : 'en';
   setLanguage(newLang);
 }
+window.toggleLanguage = toggleLanguage;
 
 function initI18n() {
-  const savedLang = localStorage.getItem('portfolio-lang') || 'en';
+  const toggle = document.getElementById('lang-toggle');
+  if (toggle) toggle.addEventListener('click', toggleLanguage);
+  let savedLang = 'en';
+  try {
+    savedLang = localStorage.getItem('portfolio-lang') || 'en';
+  } catch (err) {
+    savedLang = 'en';
+  }
   setLanguage(savedLang);
 }
 
@@ -357,7 +376,7 @@ function initI18n() {
    ACTIVE NAV LINK TRACKING
    =========================== */
 function initActiveNav() {
-  const sections = document.querySelectorAll('section[id]');
+  const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
 
   const observer = new IntersectionObserver(
@@ -366,95 +385,41 @@ function initActiveNav() {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute('id');
           navLinks.forEach((link) => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${id}`) {
-              link.classList.add('active');
-            }
+            const isActive = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
           });
         }
       });
     },
-    {
-      threshold: 0.3,
-      rootMargin: '-80px 0px -50% 0px',
-    }
+    // A section is "active" while it crosses the middle of the viewport.
+    { rootMargin: '-50% 0px -50% 0px', threshold: 0 }
   );
 
   sections.forEach((section) => observer.observe(section));
 }
 
 /* ===========================
-   BACK TO TOP
+   PAUSE CSS LOOPS WHEN THE TAB IS HIDDEN
    =========================== */
-function initBackToTop() {
-  const btn = document.getElementById('back-to-top');
-  if (!btn) return;
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
-  });
-
-  btn.addEventListener('click', () => {
-    if (lenis) {
-      lenis.scrollTo(0, { duration: 1.5 });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  });
-}
-
-/* ===========================
-   SKILL ICON STAGGER
-   =========================== */
-function initSkillStagger() {
-  document.querySelectorAll('.category-icons').forEach((grid) => {
-    const icons = grid.querySelectorAll('.skill-icon-item');
-    icons.forEach((icon, index) => {
-      icon.style.opacity = '0';
-      icon.style.transform = 'translateY(16px)';
-      icon.style.transition = `opacity 0.4s ease ${index * 50}ms, transform 0.4s ease ${index * 50}ms`;
-    });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            icons.forEach((icon) => {
-              icon.style.opacity = '1';
-              icon.style.transform = 'translateY(0)';
-            });
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(grid);
-  });
+function initVisibility() {
+  const sync = () => document.documentElement.classList.toggle('tab-hidden', document.hidden);
+  document.addEventListener('visibilitychange', sync);
+  sync();
 }
 
 /* ===========================
    INITIALIZATION
    =========================== */
 document.addEventListener('DOMContentLoaded', () => {
-  // Particle system
-  const canvas = document.getElementById('particles-canvas');
-  if (canvas) {
-    new ParticleSystem(canvas);
-  }
-
-  // Init all modules
-  initScrollAnimations();
-  initNavbar();
   initSmoothScroll();
+  initNavbar();
+  initMobileMenu();
   initActiveNav();
   initBackToTop();
-  initSkillStagger();
   initContactForm();
   initDownloadCV();
+  initVisibility();
   initI18n();
 });
