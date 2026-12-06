@@ -5,48 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>David Gamboa - DevOps Engineer</title>
   <meta name="description" content="Portfolio of David Gamboa, a DevOps and Cloud-focused Software Developer specializing in automation, CI/CD, and infrastructure as code." />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon1.png">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="mediaqueries.css" />
+  <meta name="theme-color" content="#0a0e14" />
+  <link rel="icon" type="image/png" href="./assets/favicon1.png">
+  <script>
+    /* Arm the hero boot sequence before first paint (skipped for reduced motion).
+       Failsafe: content is always revealed after 5s even if a script fails. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        d.classList.add('boot-armed');
+        setTimeout(function () { d.classList.add('boot-done'); }, 5000);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,400&display=swap" />
+  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="mediaqueries.css?v=6" />
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" />
 </head>
 <body>
-  <div id="scroll-progress"></div>
+  <a class="skip-link" href="#about" data-i18n="skipLink">Skip to content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="crt" aria-hidden="true"></div>
 
-  <!-- ==================== NAVIGATION ==================== -->
-  <nav id="navbar">
+  <!-- ==================== NAVIGATION (tmux-style status bar) ==================== -->
+  <nav id="navbar" aria-label="Primary">
     <div class="nav-container">
-      <a href="#hero" class="nav-logo">David</a>
+      <a href="#hero" class="nav-logo" aria-label="David Gamboa">
+        <span class="logo-user">david</span><span class="logo-at">@</span><span class="logo-host">devops</span><span class="logo-path">:~$</span><span class="cursor" aria-hidden="true"></span>
+      </a>
       <ul class="nav-links" id="nav-links-desktop">
-        <li><a href="#about" data-i18n="navAbout">About</a></li>
-        <li><a href="#experience" data-i18n="navExperience">Experience</a></li>
-        <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
-        <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
-        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        <li><a href="#about"><span class="nav-idx" aria-hidden="true">1:</span><span data-i18n="navAbout">About</span></a></li>
+        <li><a href="#experience"><span class="nav-idx" aria-hidden="true">2:</span><span data-i18n="navExperience">Experience</span></a></li>
+        <li><a href="#projects"><span class="nav-idx" aria-hidden="true">3:</span><span data-i18n="navProjects">Projects</span></a></li>
+        <li><a href="#skills"><span class="nav-idx" aria-hidden="true">4:</span><span data-i18n="navSkills">Skills</span></a></li>
+        <li><a href="#contact"><span class="nav-idx" aria-hidden="true">5:</span><span data-i18n="navContact">Contact</span></a></li>
       </ul>
       <div class="nav-right">
-        <button class="lang-toggle" id="lang-toggle" onclick="toggleLanguage()" aria-label="Toggle language">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span id="lang-label">EN</span>
+        <button class="term-btn" id="term-toggle" type="button" aria-controls="cli" aria-expanded="false" aria-label="Open interactive terminal" data-i18n-aria-label="navTerminal">
+          <span class="term-btn-icon" aria-hidden="true">&gt;_</span>
+          <kbd aria-hidden="true">/</kbd>
         </button>
-        <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" data-i18n-aria-label="navLang">
+          <span class="lang-opt" data-lang="en">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-opt" data-lang="es">ES</span>
+        </button>
+        <button class="hamburger" id="hamburger" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" data-i18n-aria-label="navMenu">
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#about" onclick="toggleMobileMenu()" data-i18n="navAbout">About</a>
-    <a href="#experience" onclick="toggleMobileMenu()" data-i18n="navExperience">Experience</a>
-    <a href="#projects" onclick="toggleMobileMenu()" data-i18n="navProjects">Projects</a>
-    <a href="#skills" onclick="toggleMobileMenu()" data-i18n="navSkills">Skills</a>
-    <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navContact">Contact</a>
+  <div class="mobile-menu" id="mobile-menu" inert>
+    <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd">ls ~/</span></p>
+    <a href="#about"><span class="nav-idx" aria-hidden="true">01</span><span data-i18n="navAbout">About</span></a>
+    <a href="#experience"><span class="nav-idx" aria-hidden="true">02</span><span data-i18n="navExperience">Experience</span></a>
+    <a href="#projects"><span class="nav-idx" aria-hidden="true">03</span><span data-i18n="navProjects">Projects</span></a>
+    <a href="#skills"><span class="nav-idx" aria-hidden="true">04</span><span data-i18n="navSkills">Skills</span></a>
+    <a href="#contact"><span class="nav-idx" aria-hidden="true">05</span><span data-i18n="navContact">Contact</span></a>
     <div class="mobile-menu-socials">
       <a href="https://github.com/DavidFG16" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -60,522 +84,667 @@
     </div>
   </div>
 
-  <!-- ==================== HERO ==================== -->
-  <section id="hero">
-    <canvas id="particles-canvas"></canvas>
-    <div class="hero-gradient"></div>
-    <div class="hero-content">
-      <div class="hero-text-container">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          <span data-i18n="heroBadge">Available for opportunities</span>
+  <main>
+  <!-- ==================== HERO (terminal window + boot sequence) ==================== -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-container">
+      <div class="window hero-window" id="hero-window">
+        <div class="window-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-title" aria-hidden="true">david@devops: ~ — zsh</span>
+          <button class="boot-skip" id="boot-skip" type="button"><span data-i18n="heroSkip">skip intro</span> <kbd>esc</kbd></button>
         </div>
-        <h1 class="hero-title" data-i18n-html="heroTitle">
-          DevOps & Cloud <span class="highlight">Engineer</span>
-        </h1>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">
-          DevOps & Cloud-focused Software Developer building automated infrastructure, resilient CI/CD pipelines, and scalable cloud architectures.
-        </p>
-        <p class="hero-support" data-i18n="heroSupport">
-          I design systems that deploy faster, scale smarter, and run reliably.
-        </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn-primary" data-i18n="heroBtn1">View Projects</a>
-          <a href="#" id="cv-download-btn" class="btn-secondary" data-i18n="heroBtn2">Download CV</a>
-        </div>
-      </div>
-      
-      <div class="hero-image-container animate-on-scroll delay-2">
-        <div class="hero-image-glow"></div>
-        <img src="./assets/Foto_Perfil_1.jpg" alt="David Gamboa - DevOps Engineer" class="hero-image" />
-      </div>
-    </div>
 
+        <div class="hero-panes">
+          <div class="pane pane-shell" id="hero-shell">
+            <p class="sh-line sh-dim" id="last-login" aria-hidden="true">&nbsp;</p>
+
+            <div class="sh-step" data-step>
+              <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd" data-cmd="whoami">whoami</span></p>
+              <p class="hero-name sh-out">David Gamboa</p>
+            </div>
+
+            <div class="sh-step" data-step>
+              <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd" data-cmd="cat role.txt">cat role.txt</span></p>
+              <h1 class="hero-title sh-out" id="hero-title" data-i18n-html="heroTitle">DevOps &amp; Cloud <span class="highlight">Engineer</span></h1>
+            </div>
+
+            <div class="sh-step" data-step>
+              <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd" data-cmd="cat summary.txt">cat summary.txt</span></p>
+              <p class="hero-subtitle sh-out" data-i18n="heroSubtitle">DevOps &amp; Cloud-focused Software Developer building automated infrastructure, resilient CI/CD pipelines, and scalable cloud architectures.</p>
+              <p class="hero-support sh-out"><span class="sh-hash" aria-hidden="true"># </span><span data-i18n="heroSupport">I design systems that deploy faster, scale smarter, and run reliably.</span></p>
+            </div>
+
+            <div class="sh-step" data-step>
+              <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd" data-cmd="./status.sh">./status.sh</span></p>
+              <p class="hero-badge sh-out"><span class="dot" aria-hidden="true"></span><span data-i18n="heroBadge">Available for opportunities</span></p>
+            </div>
+
+            <div class="sh-step" data-step>
+              <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd" data-cmd="ls ~/links">ls ~/links</span></p>
+              <div class="hero-buttons sh-out">
+                <a href="#projects" class="btn btn-primary"><span class="btn-prefix" aria-hidden="true">./</span><span data-i18n="heroBtn1">View Projects</span></a>
+                <a href="./assets/CV-English.pdf" target="_blank" rel="noopener noreferrer" id="cv-download-btn" class="btn btn-secondary"><span class="btn-prefix" aria-hidden="true">open</span><span data-i18n="heroBtn2">View CV</span><span class="btn-suffix" aria-hidden="true">.pdf ↗</span></a>
+              </div>
+            </div>
+
+            <div class="sh-step sh-step-live" data-step>
+              <p class="sh-comment sh-out" data-i18n="heroTip">tip: type a command below, or press / anywhere</p>
+              <form class="sh-prompt sh-live" id="hero-cli-form" autocomplete="off">
+                <span class="ps1-wrap" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span></span>
+                <label for="hero-cli" class="sr-only" data-i18n="termInputLabel">Type a command</label>
+                <span class="live-input-wrap">
+                  <input id="hero-cli" class="live-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go" data-i18n-placeholder="heroCliPh" placeholder="type 'help' and press Enter" />
+                  <span class="cursor live-cursor" aria-hidden="true"></span>
+                </span>
+              </form>
+            </div>
+          </div>
+
+          <figure class="pane pane-preview">
+            <figcaption class="preview-bar">
+              <span class="preview-name"><span data-i18n="heroPreview">preview</span> — Foto_Perfil_1.jpg</span>
+              <span class="preview-meta" aria-hidden="true">780×794 · 110K</span>
+            </figcaption>
+            <div class="preview-frame" id="preview-frame">
+              <img src="./assets/Foto_Perfil_1.jpg" alt="David Gamboa - DevOps Engineer" class="hero-image" width="780" height="794" />
+              <span class="preview-scan" aria-hidden="true"></span>
+              <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+            </div>
+          </figure>
+        </div>
+
+        <div class="window-status" aria-hidden="true">
+          <span class="st-session">[portfolio]</span>
+          <span class="st-win st-win-active">0:zsh*</span>
+          <span class="st-win">1:preview</span>
+          <span class="st-spacer"></span>
+          <span class="st-host">"david@devops"</span>
+          <span class="st-clock" id="st-clock">--:--</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-hidden="true" tabindex="-1"><span>cd ./about</span><span class="scroll-cue-arrow">↓</span></a>
+    </div>
   </section>
 
   <!-- ==================== ABOUT ==================== -->
-  <section id="about">
-    <div class="wave-divider">
-      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,40 C300,0 900,0 1200,40 L1200,0 L0,0 Z" fill="var(--bg-primary)"/>
-      </svg>
-    </div>
+  <section id="about" class="section" aria-labelledby="about-title" data-section>
     <div class="container">
-      <div class="section-header animate-on-scroll">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="cat about.md">cat about.md</span></p>
         <span class="section-label" data-i18n="aboutLabel">Get to know me</span>
-        <div class="section-divider"></div>
-        <h2 class="section-title" data-i18n="aboutTitle">About Me</h2>
-      </div>
-      <div class="about-content">
-        <div class="about-text animate-on-scroll from-left">
-          <p data-i18n="aboutP1">
-            I'm David Gamboa, a passionate Software Developer with a deep focus on 
-            DevOps and Cloud Engineering. My journey in tech started with a Technical 
-            High School Diploma in Computer Systems, and has since evolved into building 
-            real-world infrastructure solutions.
-          </p>
-          <p data-i18n="aboutP2">
-            I thrive on automating processes, designing scalable cloud architectures, 
-            and streamlining deployment pipelines. From configuring CI/CD workflows to 
-            orchestrating containerized applications, I'm driven by the challenge of 
-            making infrastructure reliable, efficient, and elegant.
-          </p>
-        </div>
-        <div class="about-icon-grid animate-on-scroll from-right">
-          <div class="about-icon-card">
-            <i class="fa-solid fa-cloud"></i>
-            <h4 data-i18n="aboutCloud">Cloud</h4>
-            <p data-i18n="aboutCloudDesc">AWS & Cloud Architecture</p>
+        <h2 class="section-title" id="about-title" data-i18n="aboutTitle">About Me</h2>
+      </header>
+
+      <div class="about-grid">
+        <article class="panel vim" data-reveal>
+          <span class="panel-title" aria-hidden="true">about.md</span>
+          <div class="vim-body">
+            <div class="vim-line">
+              <span class="vim-num" aria-hidden="true">1</span>
+              <p data-i18n="aboutP1">I'm David Gamboa, a passionate Software Developer with a deep focus on DevOps and Cloud Engineering. My journey in tech started with a Technical High School Diploma in Computer Systems, and has since evolved into building real-world infrastructure solutions.</p>
+            </div>
+            <div class="vim-line vim-line-empty" aria-hidden="true"><span class="vim-num">2</span><span></span></div>
+            <div class="vim-line">
+              <span class="vim-num" aria-hidden="true">3</span>
+              <p data-i18n="aboutP2">I thrive on automating processes, designing scalable cloud architectures, and streamlining deployment pipelines. From configuring CI/CD workflows to orchestrating containerized applications, I'm driven by the challenge of making infrastructure reliable, efficient, and elegant.</p>
+            </div>
+            <div class="vim-tilde" aria-hidden="true"><span>~</span><span>~</span></div>
           </div>
-          <div class="about-icon-card">
-            <i class="fa-solid fa-gears"></i>
-            <h4 data-i18n="aboutAutomation">Automation</h4>
-            <p data-i18n="aboutAutomationDesc">Scripts & Workflows</p>
+          <div class="vim-status" aria-hidden="true">
+            <span class="vim-mode">NORMAL</span>
+            <span class="vim-file">about.md</span>
+            <span class="vim-spacer"></span>
+            <span>utf-8</span><span>markdown</span><span class="vim-pos">3:1</span>
           </div>
-          <div class="about-icon-card">
-            <i class="fa-solid fa-infinity"></i>
-            <h4 data-i18n="aboutCICD">CI/CD</h4>
-            <p data-i18n="aboutCICDDesc">Pipelines & Delivery</p>
+        </article>
+
+        <article class="panel neofetch" data-reveal>
+          <span class="panel-title" aria-hidden="true">neofetch</span>
+          <div class="neofetch-inner">
+            <div class="ascii-wrap" aria-hidden="true">
+              <!-- ANSI-art render of assets/Foto_Perfil_2.jpg (pre-generated, no runtime cost) -->
+<pre class="ascii" id="ascii-portrait">                  ...-::.::::...
+              .......-:..---::..
+             ............:-:::..
+           ......................
+          ............::::::......
+          ..:-░░▒▒▓▓▒---:::::......
+         ..░▒▒▓▓▒░░▒▒▓█░.............
+        ..:▒▒░:..  ......     .....::.:.
+       ...:░:.      .....      . ..:::..
+      ......    ..:--░░░--:.  .    ...
+      .....  .:-░░▒▒▓▓▓▓▓▒▒░-:..    ...
+     ....   .-░░▒▓▓▓▓▓▓▓▓▓▓▓▒░-:     ..
+     ...    :░░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒░-:.    .
+    .....  .:░▒▓█▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░:.
+ ..  ....  .-▒▓██████▓█▓▓▓▓█▓▒░░-:.
+    ...  .::░▓▓▓▓▓██████████▓▒░-:::
+   ....  .:░▒▒░---░▓▓▓▓▓▓▒▒▒▓▓░-:::     .
+  .:..  :░▒██▓▒░░░░▒▓▓▓▒░----░░-::.  .  .. .
+ .:.::..-▒▓▓▓▒░-░░▒▒▓▓▒░---░▒▒▒░-:.     ::.:
+ ......:▒▓██▓▒▒░░░▒▒▓▓▒▒▒░---░▒▒▒░:
+   :-:--▓▓██▓▓▓▓▒▒▒██▓░▒▒▒░░▒▒▓▓▒░:     .
+  .---░▒▓██▓▒▒▒▒▒▓███▓▒▒▒▒▒▓▓██▓▓▒░..: ...
+   .:-▒▓▓███▓▒░▒▓████▓▓▒▒▒▒▒▓▓▓▓▓▒░.:░-░:-:..
+.:: ..░▓██▓▓▒▒▒▓▓▒▒▒▒░▒▒▒▒▒▒▓▓▓▓▓▒░-▒▒::.:..
+:-- ..:░▓▓▓▒▒▒▓▓▓▓▒▒▒▒▒▒▒▒▒▓▓▓▓▓▒▒▓▓▒:...
+:--  ..:░▓▓▓▒░░▒▒▒▒▒▒▒▓▓▓▒▒▒▒▓▓▒▒▓▓▓-::--.
+.--  ..:-▓█▓▓▓▒▒███▓▓▓▒░-░▒▒▓▓▓▒-░▒░:.--:::.
+.:-  ...:▒▓▓███▓▓▒▓▓▓▓▒▒▒▒▒▓▓▓▓░..:-:.:-. .
+.:-  ....:▒████▓▓▒▒▒▒▒▒▓▓▓▓▒▒▒▒░.......
+.::   ....-▓████▓▓▓▓▓▓▓▓▓▓▒▒▒▒▓░:-::.... ..
+ .    ....:▓████▓▓▓▓▓▓▓▓▒▒▒▒▓▓▓▒-░▒░░--. :.
+      ....:▓█▓▓▓▒▒▒▒▒▒▒▒░▒▒▓▓▓▒░:----::.
+       ...:▓██▓▒░░░░░░░░▒▒▓▓▓▓▒░:..:░--::
+       ...:▓███▓▒░░░░▒▒▒▓▓▓▓▓▓▒░-..--::::
+        ..-▓███▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓░:.
+         :-▓███▓▓▓▓████▓▓▓▓▓▒▒.
+         .-▓████▓█████▓▓▒▒-::.
+          :░▒▓▓████▓▓░-...:.
+            .:---::..   ..</pre>
+            </div>
+            <div class="neofetch-info">
+              <p class="nf-host"><span class="nf-user">david</span>@<span class="nf-machine">devops</span></p>
+              <p class="nf-rule" aria-hidden="true">────────────</p>
+              <ul class="nf-list">
+                <li class="about-icon-card"><i class="fa-solid fa-cloud" aria-hidden="true"></i><h4 data-i18n="aboutCloud">Cloud</h4><span class="nf-colon" aria-hidden="true">:</span> <p data-i18n="aboutCloudDesc">AWS &amp; Cloud Architecture</p></li>
+                <li class="about-icon-card"><i class="fa-solid fa-gears" aria-hidden="true"></i><h4 data-i18n="aboutAutomation">Automation</h4><span class="nf-colon" aria-hidden="true">:</span> <p data-i18n="aboutAutomationDesc">Scripts &amp; Workflows</p></li>
+                <li class="about-icon-card"><i class="fa-solid fa-infinity" aria-hidden="true"></i><h4 data-i18n="aboutCICD">CI/CD</h4><span class="nf-colon" aria-hidden="true">:</span> <p data-i18n="aboutCICDDesc">Pipelines &amp; Delivery</p></li>
+                <li class="about-icon-card"><i class="fa-solid fa-server" aria-hidden="true"></i><h4 data-i18n="aboutIaC">Infrastructure as Code</h4><span class="nf-colon" aria-hidden="true">:</span> <p data-i18n="aboutIaCDesc">Terraform &amp; Provisioning</p></li>
+              </ul>
+              <p class="nf-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+            </div>
           </div>
-          <div class="about-icon-card">
-            <i class="fa-solid fa-server"></i>
-            <h4 data-i18n="aboutIaC">Infrastructure as Code</h4>
-            <p data-i18n="aboutIaCDesc">Terraform & Automation</p>
-          </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ==================== EXPERIENCE ==================== -->
-  <section id="experience">
-    <div class="wave-divider">
-      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,40 C300,0 900,0 1200,40 L1200,0 L0,0 Z" fill="var(--bg-secondary)"/>
-      </svg>
-    </div>
+  <!-- ==================== EXPERIENCE (git log --graph) ==================== -->
+  <section id="experience" class="section" aria-labelledby="experience-title" data-section>
     <div class="container">
-      <div class="section-header animate-on-scroll">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="git log --graph career">git log --graph career</span></p>
         <span class="section-label" data-i18n="expLabel">My Journey</span>
-        <div class="section-divider"></div>
-        <h2 class="section-title" data-i18n="expTitle">Experience</h2>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-dot timeline-dot-current"></div>
-          <div class="timeline-card">
-            <span class="timeline-company"><a href="https://quilthealth.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">QuiltHealth</a></span>
-            <span class="timeline-current-tag" data-i18n="expCurrentTag">Current</span>
-            <h3 class="timeline-role" data-i18n="expQuiltRole">Junior DevOps Engineer</h3>
-            <div class="timeline-date animate-on-scroll">
-              <i class="fa-regular fa-calendar-days"></i>
-              <span data-i18n="expQuiltTime">April 2026 — Present</span>
+        <h2 class="section-title" id="experience-title" data-i18n="expTitle">Experience</h2>
+      </header>
+
+      <ol class="gitlog" id="gitlog">
+        <li class="gitlog-line" aria-hidden="true"><span class="gitlog-line-fill"></span></li>
+
+        <li class="commit commit-head" data-reveal>
+          <span class="commit-node" aria-hidden="true"></span>
+          <article class="commit-card">
+            <div class="commit-info">
+              <p class="commit-meta">
+                <span class="commit-word" aria-hidden="true">commit</span>
+                <span class="commit-hash" aria-hidden="true">4e1d9a7</span>
+                <span class="commit-refs"><span class="paren" aria-hidden="true">(</span><span class="ref-head" aria-hidden="true">HEAD -&gt; main</span><span class="paren" aria-hidden="true">, tag: </span><span class="ref-tag timeline-current-tag" data-i18n="expCurrentTag">Current</span><span class="paren" aria-hidden="true">)</span></span>
+              </p>
+              <h3 class="commit-role" data-i18n="expQuiltRole">Junior DevOps Engineer</h3>
+              <p class="commit-company"><span class="at" aria-hidden="true">@</span> <a href="https://quilthealth.com/" target="_blank" rel="noopener noreferrer">QuiltHealth</a></p>
+              <p class="commit-date"><span class="commit-key" data-i18n="expDateLabel">Date:</span> <span data-i18n="expQuiltTime">April 2026 — Present</span></p>
             </div>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-company"><a href="https://www.globant.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Globant</a></span>
-            <h3 class="timeline-role" data-i18n="expGlobantRole">DevOps Trainee</h3>
-            <div class="timeline-date animate-on-scroll">
-              <i class="fa-regular fa-calendar-days"></i>
-              <span data-i18n="expGlobantTime">April 2025 — April 2026</span>
+            <p class="commit-status"><span class="dot" aria-hidden="true"></span><span data-i18n="expQuiltStatus">active (running) since April 2026</span></p>
+          </article>
+        </li>
+
+        <li class="commit" data-reveal>
+          <span class="commit-node" aria-hidden="true"></span>
+          <article class="commit-card">
+            <div class="commit-info">
+              <p class="commit-meta" aria-hidden="true">
+                <span class="commit-word">commit</span>
+                <span class="commit-hash">b72c0f3</span>
+              </p>
+              <h3 class="commit-role" data-i18n="expGlobantRole">DevOps Trainee</h3>
+              <p class="commit-company"><span class="at" aria-hidden="true">@</span> <a href="https://www.globant.com/" target="_blank" rel="noopener noreferrer">Globant</a></p>
+              <p class="commit-date"><span class="commit-key" data-i18n="expDateLabel">Date:</span> <span data-i18n="expGlobantTime">April 2025 — April 2026</span></p>
+              <div class="commit-actions">
+                <a href="./assets/CERTIFICADO_LABORAL_GLOBANT.pdf" target="_blank" rel="noopener noreferrer" class="cert-btn">
+                  <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
+                  <span data-i18n="expCertBtn">Certificate</span>
+                  <span class="cert-ext" aria-hidden="true">.pdf ↗</span>
+                </a>
+              </div>
             </div>
-            <p class="timeline-description" data-i18n="expGlobantDesc">
-              Started working in real cloud environments and participating in production-level 
-              infrastructure and deployment workflows. Gaining practical experience with DevOps 
-              practices, infrastructure automation, and CI/CD pipelines while contributing to 
-              improving deployment processes and operational efficiency in a professional enterprise setting.
-            </p>
-            <div class="timeline-actions">
-              <a href="./assets/CERTIFICADO_LABORAL_GLOBANT.pdf" target="_blank" class="cert-btn">
-                <i class="fa-solid fa-file-contract"></i>
-                <span data-i18n="expCertBtn">Certificate</span>
-              </a>
+            <p class="commit-msg" data-i18n="expGlobantDesc">Started working in real cloud environments and participating in production-level infrastructure and deployment workflows. Gaining practical experience with DevOps practices, infrastructure automation, and CI/CD pipelines while contributing to improving deployment processes and operational efficiency in a professional enterprise setting.</p>
+          </article>
+        </li>
+
+        <li class="commit" data-reveal>
+          <span class="commit-node" aria-hidden="true"></span>
+          <article class="commit-card">
+            <div class="commit-info">
+              <p class="commit-meta" aria-hidden="true">
+                <span class="commit-word">commit</span>
+                <span class="commit-hash">19fa6e2</span>
+              </p>
+              <h3 class="commit-role" data-i18n="expCampusRole">Software Developer (Student)</h3>
+              <p class="commit-company"><span class="at" aria-hidden="true">@</span> <a href="https://campuslands.com/" target="_blank" rel="noopener noreferrer">Campuslands</a></p>
+              <p class="commit-date"><span class="commit-key" data-i18n="expDateLabel">Date:</span> <span data-i18n="expCampusTime">November 2024 — October 2025</span></p>
+              <div class="commit-actions">
+                <a href="./assets/SIET-David Fernando Gamboa Castellanos.pdf" target="_blank" rel="noopener noreferrer" class="cert-btn">
+                  <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
+                  <span data-i18n="expCertBtn">Certificate</span>
+                  <span class="cert-ext" aria-hidden="true">.pdf ↗</span>
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="timeline-item animate-on-scroll">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-company"><a href="https://campuslands.com/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Campuslands</a></span>
-            <h3 class="timeline-role" data-i18n="expCampusRole">Software Developer (Student)</h3>
-            <div class="timeline-date animate-on-scroll">
-              <i class="fa-regular fa-calendar-days"></i>
-              <span data-i18n="expCampusTime">November 2024 — October 2025</span>
-            </div>
-            <p class="timeline-description" data-i18n-html="expCampusDesc">
-              Worked in structured learning environments designed to simulate real-world software development teams. Focused primarily on software development while collaborating on projects that involved backend logic, APIs, and modern web technologies.
-              <br><br>
-              Additionally gained exposure to DevOps practices by working with tools such as Docker and GitHub Actions to containerize applications and automate basic CI/CD workflows, building a foundation in modern development and deployment processes.
-            </p>
-            <div class="timeline-actions">
-              <a href="./assets/SIET-David Fernando Gamboa Castellanos.pdf" target="_blank" class="cert-btn">
-                <i class="fa-solid fa-file-contract"></i>
-                <span data-i18n="expCertBtn">Certificate</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+            <p class="commit-msg" data-i18n-html="expCampusDesc">Worked in structured learning environments designed to simulate real-world software development teams. Focused primarily on software development while collaborating on projects that involved backend logic, APIs, and modern web technologies.<br><br>Additionally gained exposure to DevOps practices by working with tools such as Docker and GitHub Actions to containerize applications and automate basic CI/CD workflows, building a foundation in modern development and deployment processes.</p>
+          </article>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ==================== PROJECTS ==================== -->
-  <section id="projects">
+  <!-- ==================== PROJECTS (ls -la) ==================== -->
+  <section id="projects" class="section" aria-labelledby="projects-title" data-section>
     <div class="container">
-      <div class="section-header animate-on-scroll">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="ls -la ~/projects">ls -la ~/projects</span></p>
         <span class="section-label" data-i18n="projLabel">Featured Work</span>
-        <div class="section-divider"></div>
-        <h2 class="section-title" data-i18n="projTitle">Projects</h2>
+        <h2 class="section-title" id="projects-title" data-i18n="projTitle">Projects</h2>
         <p class="section-subtitle" data-i18n="projSubtitle">Real-world cloud infrastructure and automation solutions</p>
-      </div>
-      <div class="projects-grid">
-        <div class="project-card animate-on-scroll delay-1">
-          <div class="project-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
-              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
-              <line x1="6" y1="6" x2="6.01" y2="6"/>
-              <line x1="6" y1="18" x2="6.01" y2="18"/>
-            </svg>
+      </header>
+
+      <div class="ls panel" data-reveal>
+        <span class="panel-title" aria-hidden="true">~/projects</span>
+        <p class="ls-row ls-row-dim" aria-hidden="true"><span class="ls-perm">drwxr-xr-x</span><span class="ls-owner">david</span><span class="ls-group">staff</span><span class="ls-name">./</span></p>
+        <p class="ls-row ls-row-dim" aria-hidden="true"><span class="ls-perm">drwxr-xr-x</span><span class="ls-owner">david</span><span class="ls-group">staff</span><span class="ls-name">../</span></p>
+
+        <article class="proj project-card" data-reveal-row>
+          <button class="ls-row proj-toggle" type="button" aria-expanded="true" aria-controls="proj-body-1">
+            <span class="ls-perm" aria-hidden="true">drwxr-xr-x</span><span class="ls-owner" aria-hidden="true">david</span><span class="ls-group" aria-hidden="true">staff</span><span class="ls-name">aws-titanfolio-alb-ec2-boto3/</span><span class="ls-chev" aria-hidden="true"></span>
+          </button>
+          <div class="proj-body is-open" id="proj-body-1">
+            <div class="proj-body-inner">
+              <div class="proj-main">
+                <div class="project-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </div>
+                <div>
+                  <h3 class="project-title">AWS Titanfolio – EC2 + ALB + Boto3 Infrastructure Automation</h3>
+                  <p class="project-description" data-i18n="proj1Desc">Infrastructure automation project that deploys a scalable architecture using EC2, Application Load Balancer, and Boto3 scripting.</p>
+                </div>
+              </div>
+              <div class="proj-side">
+                <p class="proj-side-label"><span aria-hidden="true"># </span><span data-i18n="projStack">stack</span></p>
+                <ul class="project-tags">
+                  <li class="project-tag">AWS</li>
+                  <li class="project-tag">EC2</li>
+                  <li class="project-tag">ALB</li>
+                  <li class="project-tag">Boto3</li>
+                  <li class="project-tag">Python</li>
+                </ul>
+                <a href="https://github.com/DavidFG16/aws-titanfolio-alb-ec2-boto3" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span data-i18n="projGithub">View on GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <h3 class="project-title">AWS Titanfolio – EC2 + ALB + Boto3 Infrastructure Automation</h3>
-          <p class="project-description" data-i18n="proj1Desc">
-            Infrastructure automation project that deploys a scalable architecture using 
-            EC2, Application Load Balancer, and Boto3 scripting.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">AWS</span>
-            <span class="project-tag">EC2</span>
-            <span class="project-tag">ALB</span>
-            <span class="project-tag">Boto3</span>
-            <span class="project-tag">Python</span>
+        </article>
+
+        <article class="proj project-card" data-reveal-row>
+          <button class="ls-row proj-toggle" type="button" aria-expanded="true" aria-controls="proj-body-2">
+            <span class="ls-perm" aria-hidden="true">drwxr-xr-x</span><span class="ls-owner" aria-hidden="true">david</span><span class="ls-group" aria-hidden="true">staff</span><span class="ls-name">aws-ecr-github-actions-ci-cd/</span><span class="ls-chev" aria-hidden="true"></span>
+          </button>
+          <div class="proj-body is-open" id="proj-body-2">
+            <div class="proj-body-inner">
+              <div class="proj-main">
+                <div class="project-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <div>
+                  <h3 class="project-title">AWS ECR CI/CD Pipeline with GitHub Actions</h3>
+                  <p class="project-description" data-i18n="proj2Desc">CI/CD pipeline that builds and pushes Docker images to AWS ECR using GitHub Actions for automated container registry management.</p>
+                </div>
+              </div>
+              <div class="proj-side">
+                <p class="proj-side-label"><span aria-hidden="true"># </span><span data-i18n="projStack">stack</span></p>
+                <ul class="project-tags">
+                  <li class="project-tag">AWS ECR</li>
+                  <li class="project-tag">Docker</li>
+                  <li class="project-tag">GitHub Actions</li>
+                  <li class="project-tag">CI/CD</li>
+                </ul>
+                <a href="https://github.com/DavidFG16/aws-ecr-github-actions-ci-cd" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span data-i18n="projGithub">View on GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <a href="https://github.com/DavidFG16/aws-titanfolio-alb-ec2-boto3" target="_blank" rel="noopener noreferrer" class="project-link">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-            <span data-i18n="projGithub">View on GitHub</span>
-          </a>
-        </div>
-        <div class="project-card animate-on-scroll delay-2">
-          <div class="project-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
-            </svg>
+        </article>
+
+        <article class="proj project-card" data-reveal-row>
+          <button class="ls-row proj-toggle" type="button" aria-expanded="true" aria-controls="proj-body-3">
+            <span class="ls-perm" aria-hidden="true">drwxr-xr-x</span><span class="ls-owner" aria-hidden="true">david</span><span class="ls-group" aria-hidden="true">staff</span><span class="ls-name">Portfolio/</span><span class="ls-chev" aria-hidden="true"></span>
+          </button>
+          <div class="proj-body is-open" id="proj-body-3">
+            <div class="proj-body-inner">
+              <div class="proj-main">
+                <div class="project-icon" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div>
+                  <h3 class="project-title" data-i18n="proj3Title">DevOps Portfolio Website</h3>
+                  <p class="project-description" data-i18n="proj3Desc">This is my personal portfolio built without frontend frameworks, focused on performance, clean design, and real-world DevOps practices. The project is containerized using Docker and automated with CI/CD pipelines, demonstrating how a simple static site can be transformed into a deployable system.</p>
+                </div>
+              </div>
+              <div class="proj-side">
+                <p class="proj-side-label"><span aria-hidden="true"># </span><span data-i18n="projStack">stack</span></p>
+                <ul class="project-tags">
+                  <li class="project-tag">HTML</li>
+                  <li class="project-tag">CSS</li>
+                  <li class="project-tag">JavaScript</li>
+                  <li class="project-tag">Docker</li>
+                  <li class="project-tag">Nginx</li>
+                  <li class="project-tag">GitHub Actions</li>
+                  <li class="project-tag">EmailJS</li>
+                  <li class="project-tag">CI/CD Pipeline</li>
+                </ul>
+                <a href="https://github.com/DavidFG16/Portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                  <span data-i18n="projCode">View Code</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
-          <h3 class="project-title">AWS ECR CI/CD Pipeline with GitHub Actions</h3>
-          <p class="project-description" data-i18n="proj2Desc">
-            CI/CD pipeline that builds and pushes Docker images to AWS ECR using 
-            GitHub Actions for automated container registry management.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">AWS ECR</span>
-            <span class="project-tag">Docker</span>
-            <span class="project-tag">GitHub Actions</span>
-            <span class="project-tag">CI/CD</span>
-          </div>
-          <a href="https://github.com/DavidFG16/aws-ecr-github-actions-ci-cd" target="_blank" rel="noopener noreferrer" class="project-link">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-            <span data-i18n="projGithub">View on GitHub</span>
-          </a>
-        </div>
-        <div class="project-card animate-on-scroll delay-3">
-          <div class="project-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-              <line x1="8" y1="21" x2="16" y2="21"/>
-              <line x1="12" y1="17" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <h3 class="project-title" data-i18n="proj3Title">DevOps Portfolio Website</h3>
-          <p class="project-description" data-i18n="proj3Desc">
-            This is my personal portfolio built without frontend frameworks, focused on performance, clean design, and real-world DevOps practices. The project is containerized using Docker and automated with CI/CD pipelines, demonstrating how a simple static site can be transformed into a deployable system.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">HTML</span>
-            <span class="project-tag">CSS</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">Docker</span>
-            <span class="project-tag">Nginx</span>
-            <span class="project-tag">GitHub Actions</span>
-            <span class="project-tag">EmailJS</span>
-            <span class="project-tag">CI/CD Pipeline</span>
-          </div>
-          <a href="https://github.com/DavidFG16/Portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-            <span data-i18n="projCode">View Code</span>
-          </a>
-        </div>
+        </article>
+
+        <p class="ls-hint"><span aria-hidden="true"># </span><span data-i18n="projHint">select an entry to collapse or expand it</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SKILLS ==================== -->
-  <section id="skills">
+  <!-- ==================== SKILLS (tree) ==================== -->
+  <section id="skills" class="section" aria-labelledby="skills-title" data-section>
     <div class="container">
-      <div class="section-header animate-on-scroll">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="tree ~/skills">tree ~/skills</span></p>
         <span class="section-label" data-i18n="skillsLabel">Tech Stack</span>
-        <div class="section-divider"></div>
-        <h2 class="section-title" data-i18n="skillsTitle">Skills</h2>
+        <h2 class="section-title" id="skills-title" data-i18n="skillsTitle">Skills</h2>
         <p class="section-subtitle" data-i18n="skillsSubtitle">Technologies I work with to build and deploy infrastructure</p>
-      </div>
-      <div class="skills-categories">
+      </header>
+
+      <div class="skills-grid">
         <!-- DevOps Category -->
-        <div class="skill-category animate-on-scroll delay-1">
-          <div class="category-header">
-            <div class="category-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
-            </div>
-            <h3 data-i18n="skillsCatDevops">DevOps</h3>
-          </div>
-          <div class="category-icons">
-            <div class="skill-icon-item" data-tooltip="AWS">
-              <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="GitHub Actions">
-              <i class="devicon-githubactions-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="GitLab">
-              <i class="devicon-gitlab-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Jenkins">
-              <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jenkins.svg" width="40" height="40" alt="Jenkins" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Docker">
-              <img src="https://img.icons8.com/?size=100&id=cdYUlRaag9G9&format=png&color=000000" width="35" height="35" alt="Docker" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Kubernetes">
-              <i class="devicon-kubernetes-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Terraform">
-              <i class="devicon-terraform-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Ansible">
-              <img src="https://cdn.simpleicons.org/ansible/EE0000" width="32" height="32" alt="Ansible" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Vagrant">
-              <i class="devicon-vagrant-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Linux">
-              <img src="https://img.icons8.com/?size=100&id=m6O2bFdG70gw&format=png&color=000000" width="32" height="32" alt="Linux" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Bash">
-              <img src="https://cdn.simpleicons.org/gnubash/white" width="32" height="32" alt="Bash" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Git">
-              <i class="devicon-git-plain colored"></i>
-            </div>
-          </div>
+        <div class="panel tree-panel skill-category" data-reveal>
+          <h3 class="panel-title tree-dir"><span data-i18n="skillsCatDevops">DevOps</span><span aria-hidden="true">/</span></h3>
+          <span class="panel-count" aria-hidden="true">12</span>
+          <ul class="tree">
+            <li><span class="ti"><i class="devicon-amazonwebservices-plain-wordmark colored" aria-hidden="true"></i></span>AWS</li>
+            <li><span class="ti"><i class="devicon-githubactions-plain colored" aria-hidden="true"></i></span>GitHub Actions</li>
+            <li><span class="ti"><i class="devicon-gitlab-plain colored" aria-hidden="true"></i></span>GitLab</li>
+            <li><span class="ti"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/jenkins.svg" width="18" height="18" alt="" loading="lazy" /></span>Jenkins</li>
+            <li><span class="ti"><img src="https://img.icons8.com/?size=100&amp;id=cdYUlRaag9G9&amp;format=png&amp;color=000000" width="18" height="18" alt="" loading="lazy" /></span>Docker</li>
+            <li><span class="ti"><i class="devicon-kubernetes-plain colored" aria-hidden="true"></i></span>Kubernetes</li>
+            <li><span class="ti"><i class="devicon-terraform-plain colored" aria-hidden="true"></i></span>Terraform</li>
+            <li><span class="ti"><img src="https://cdn.simpleicons.org/ansible/EE0000" width="18" height="18" alt="" loading="lazy" /></span>Ansible</li>
+            <li><span class="ti"><i class="devicon-vagrant-plain colored" aria-hidden="true"></i></span>Vagrant</li>
+            <li><span class="ti"><img src="https://img.icons8.com/?size=100&amp;id=m6O2bFdG70gw&amp;format=png&amp;color=000000" width="18" height="18" alt="" loading="lazy" /></span>Linux</li>
+            <li><span class="ti"><img src="https://cdn.simpleicons.org/gnubash/white" width="18" height="18" alt="" loading="lazy" /></span>Bash</li>
+            <li><span class="ti"><i class="devicon-git-plain colored" aria-hidden="true"></i></span>Git</li>
+          </ul>
         </div>
 
         <!-- Development Category -->
-        <div class="skill-category animate-on-scroll delay-2">
-          <div class="category-header">
-            <div class="category-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3 data-i18n="skillsCatDev">Development</h3>
-          </div>
-          <div class="category-icons">
-            <div class="skill-icon-item" data-tooltip="HTML5">
-              <i class="devicon-html5-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="CSS3">
-              <i class="devicon-css3-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="JavaScript">
-              <i class="devicon-javascript-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Python">
-              <img src="https://img.icons8.com/?size=100&id=13441&format=png&color=000000" width="40" height="40" alt="Python" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="PHP">
-              <i class="devicon-php-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Laravel">
-              <i class="devicon-laravel-original colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="MySQL">
-              <i class="devicon-mysql-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="PostgreSQL">
-              <i class="devicon-postgresql-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Android">
-              <i class="devicon-android-plain colored"></i>
-            </div>
-          </div>
+        <div class="panel tree-panel skill-category" data-reveal>
+          <h3 class="panel-title tree-dir"><span data-i18n="skillsCatDev">Development</span><span aria-hidden="true">/</span></h3>
+          <span class="panel-count" aria-hidden="true">9</span>
+          <ul class="tree">
+            <li><span class="ti"><i class="devicon-html5-plain colored" aria-hidden="true"></i></span>HTML5</li>
+            <li><span class="ti"><i class="devicon-css3-plain colored" aria-hidden="true"></i></span>CSS3</li>
+            <li><span class="ti"><i class="devicon-javascript-plain colored" aria-hidden="true"></i></span>JavaScript</li>
+            <li><span class="ti"><img src="https://img.icons8.com/?size=100&amp;id=13441&amp;format=png&amp;color=000000" width="18" height="18" alt="" loading="lazy" /></span>Python</li>
+            <li><span class="ti"><i class="devicon-php-plain colored" aria-hidden="true"></i></span>PHP</li>
+            <li><span class="ti"><i class="devicon-laravel-original colored" aria-hidden="true"></i></span>Laravel</li>
+            <li><span class="ti"><i class="devicon-mysql-plain colored" aria-hidden="true"></i></span>MySQL</li>
+            <li><span class="ti"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i></span>PostgreSQL</li>
+            <li><span class="ti"><i class="devicon-android-plain colored" aria-hidden="true"></i></span>Android</li>
+          </ul>
         </div>
 
         <!-- Others Category -->
-        <div class="skill-category animate-on-scroll delay-3">
-          <div class="category-header">
-            <div class="category-icon-wrap">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            </div>
-            <h3 data-i18n="skillsCatOther">Others</h3>
-          </div>
-          <div class="category-icons">
-            <div class="skill-icon-item" data-tooltip="Visual Studio Code">
-              <i class="devicon-vscode-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Claude Code">
-              <img src="https://cdn.simpleicons.org/claude/D97757" width="32" height="32" alt="Claude Code" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Antigravity">
-              <img src="https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png" width="40" height="40" alt="Antigravity" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Postman">
-              <i class="devicon-postman-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Figma">
-              <i class="devicon-figma-plain colored"></i>
-            </div>
-            <div class="skill-icon-item" data-tooltip="Adobe Photoshop">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" width="40" height="40" alt="Adobe Photoshop" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Jira">
-              <img src="https://cdn.simpleicons.org/jira/0052CC" width="32" height="32" alt="Jira" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Notion">
-              <img src="https://cdn.simpleicons.org/notion/white" width="32" height="32" alt="Notion" />
-            </div>
-            <div class="skill-icon-item" data-tooltip="Spotify">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            </div>
-          </div>
+        <div class="panel tree-panel skill-category" data-reveal>
+          <h3 class="panel-title tree-dir"><span data-i18n="skillsCatOther">Others</span><span aria-hidden="true">/</span></h3>
+          <span class="panel-count" aria-hidden="true">9</span>
+          <ul class="tree">
+            <li><span class="ti"><i class="devicon-vscode-plain colored" aria-hidden="true"></i></span>Visual Studio Code</li>
+            <li><span class="ti"><img src="https://cdn.simpleicons.org/claude/D97757" width="18" height="18" alt="" loading="lazy" /></span>Claude Code</li>
+            <li><span class="ti"><img src="https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png" width="18" height="18" alt="" loading="lazy" /></span>Antigravity</li>
+            <li><span class="ti"><i class="devicon-postman-plain colored" aria-hidden="true"></i></span>Postman</li>
+            <li><span class="ti"><i class="devicon-figma-plain colored" aria-hidden="true"></i></span>Figma</li>
+            <li><span class="ti"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" width="18" height="18" alt="" loading="lazy" /></span>Adobe Photoshop</li>
+            <li><span class="ti"><img src="https://cdn.simpleicons.org/jira/0052CC" width="18" height="18" alt="" loading="lazy" /></span>Jira</li>
+            <li><span class="ti"><img src="https://cdn.simpleicons.org/notion/white" width="18" height="18" alt="" loading="lazy" /></span>Notion</li>
+            <li><span class="ti"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#1DB954" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></span>Spotify</li>
+          </ul>
         </div>
       </div>
+      <p class="tree-summary" data-reveal data-i18n="skillsSummary">3 directories, 30 files</p>
     </div>
   </section>
 
-  <!-- ==================== BEHIND THE SCENES ==================== -->
-  <section id="behind-the-scenes">
+  <!-- ==================== BEHIND THE SCENES (CI pipeline run) ==================== -->
+  <section id="behind-the-scenes" class="section" aria-labelledby="bts-title" data-section>
     <div class="container">
-      <div class="section-header animate-on-scroll">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="gh run watch --workflow deploy.yml">gh run watch --workflow deploy.yml</span></p>
         <span class="section-label" data-i18n="btsLabel">How It's Built</span>
-        <div class="section-divider"></div>
-        <h2 class="section-title" data-i18n="btsTitle">Behind the Scenes</h2>
+        <h2 class="section-title" id="bts-title" data-i18n="btsTitle">Behind the Scenes</h2>
         <p class="section-subtitle" data-i18n="btsSubtitle">This portfolio is more than a static site. Here's the DevOps pipeline behind it.</p>
-      </div>
-      <div class="pipeline-flow">
-        <div class="pipeline-step animate-on-scroll delay-1">
-          <div class="pipeline-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </header>
+
+      <div class="run panel" id="pipeline-run" data-reveal>
+        <span class="panel-title" aria-hidden="true">.github/workflows/deploy.yml</span>
+        <div class="run-head">
+          <span class="run-icon" aria-hidden="true"></span>
+          <div class="run-headings">
+            <p class="run-name">Build &amp; Push Docker Image</p>
+            <p class="run-meta"><span class="run-branch" aria-hidden="true">main</span><span data-i18n="btsTrigger">triggered by push to main</span></p>
           </div>
-          <h4 data-i18n="btsStep1">Code</h4>
-          <p data-i18n="btsStep1Desc">HTML, CSS & JS pushed to GitHub</p>
         </div>
-        <div class="pipeline-connector animate-on-scroll delay-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-        <div class="pipeline-step animate-on-scroll delay-3">
-          <div class="pipeline-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-          </div>
-          <h4 data-i18n="btsStep2">Docker</h4>
-          <p data-i18n="btsStep2Desc">Containerized with Nginx Alpine</p>
-        </div>
-        <div class="pipeline-connector animate-on-scroll delay-4">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-        <div class="pipeline-step animate-on-scroll delay-5">
-          <div class="pipeline-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
-          </div>
-          <h4 data-i18n="btsStep3">CI/CD</h4>
-          <p data-i18n="btsStep3Desc">GitHub Actions builds & pushes</p>
-        </div>
-        <div class="pipeline-connector animate-on-scroll delay-6">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-        <div class="pipeline-step animate-on-scroll delay-7">
-          <div class="pipeline-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <h4 data-i18n="btsStep4">Live</h4>
-          <p data-i18n="btsStep4Desc">Deployed and running on the web</p>
-        </div>
+
+        <ol class="stages pipeline-flow">
+          <li class="stage pipeline-step" data-state="success">
+            <div class="stage-top">
+              <span class="stage-status" aria-hidden="true"></span>
+              <span class="stage-state" data-i18n="btsSuccess">success</span>
+              <span class="stage-idx" aria-hidden="true">1/4</span>
+            </div>
+            <div class="stage-icon pipeline-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 data-i18n="btsStep1">Code</h3>
+            <p data-i18n="btsStep1Desc">HTML, CSS &amp; JS pushed to GitHub</p>
+            <code class="stage-file">git push origin main</code>
+          </li>
+          <li class="stage pipeline-step" data-state="success">
+            <div class="stage-top">
+              <span class="stage-status" aria-hidden="true"></span>
+              <span class="stage-state" data-i18n="btsSuccess">success</span>
+              <span class="stage-idx" aria-hidden="true">2/4</span>
+            </div>
+            <div class="stage-icon pipeline-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <h3 data-i18n="btsStep2">Docker</h3>
+            <p data-i18n="btsStep2Desc">Containerized with Nginx Alpine</p>
+            <code class="stage-file">FROM nginx:alpine</code>
+          </li>
+          <li class="stage pipeline-step" data-state="success">
+            <div class="stage-top">
+              <span class="stage-status" aria-hidden="true"></span>
+              <span class="stage-state" data-i18n="btsSuccess">success</span>
+              <span class="stage-idx" aria-hidden="true">3/4</span>
+            </div>
+            <div class="stage-icon pipeline-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            </div>
+            <h3 data-i18n="btsStep3">CI/CD</h3>
+            <p data-i18n="btsStep3Desc">GitHub Actions builds &amp; pushes</p>
+            <code class="stage-file">docker/build-push-action</code>
+          </li>
+          <li class="stage pipeline-step" data-state="success">
+            <div class="stage-top">
+              <span class="stage-status" aria-hidden="true"></span>
+              <span class="stage-state" data-i18n="btsSuccess">success</span>
+              <span class="stage-idx" aria-hidden="true">4/4</span>
+            </div>
+            <div class="stage-icon pipeline-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 data-i18n="btsStep4">Live</h3>
+            <p data-i18n="btsStep4Desc">Deployed and running on the web</p>
+            <code class="stage-file">davidgamboadevops.com</code>
+          </li>
+        </ol>
+
+        <p class="run-done" id="run-done"><span class="run-done-icon" aria-hidden="true">✓</span> <span data-i18n="btsDone">pipeline completed successfully</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CONTACT ==================== -->
-  <section id="contact">
+  <!-- ==================== CONTACT (prompt-styled form) ==================== -->
+  <section id="contact" class="section" aria-labelledby="contact-title" data-section>
     <div class="container">
-      <div class="section-header animate-on-scroll">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="./send-message.sh">./send-message.sh</span></p>
         <span class="section-label" data-i18n="contactLabel">Let's Connect</span>
-        <div class="section-divider"></div>
-        <h2 class="section-title" data-i18n="contactTitle">Contact</h2>
+        <h2 class="section-title" id="contact-title" data-i18n="contactTitle">Contact</h2>
         <p class="section-subtitle" data-i18n="contactSubtitle">Have a project or opportunity? Feel free to reach out</p>
-      </div>
-      <div class="contact-container animate-on-scroll">
-        <form class="contact-form" id="contact-form">
-          <div class="form-group">
-            <label for="name" data-i18n="contactName">Name</label>
-            <input type="text" id="name" name="name" data-i18n-placeholder="contactNamePh" placeholder="Your name" required />
+      </header>
+
+      <div class="contact-grid">
+        <div class="window contact-container" data-reveal>
+          <div class="window-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-title" aria-hidden="true">send-message.sh — bash</span>
           </div>
-          <div class="form-group">
-            <label for="email" data-i18n="contactEmail">Email</label>
-            <input type="email" id="email" name="email" data-i18n-placeholder="contactEmailPh" placeholder="your@email.com" required />
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="name" data-i18n="contactName">Name</label>
+              <input type="text" id="name" name="name" data-i18n-placeholder="contactNamePh" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="email" data-i18n="contactEmail">Email</label>
+              <input type="email" id="email" name="email" data-i18n-placeholder="contactEmailPh" placeholder="your@email.com" autocomplete="email" required />
+            </div>
+            <div class="form-group form-group-msg">
+              <label for="message" data-i18n="contactMessage">Message</label>
+              <textarea id="message" name="message" data-i18n-placeholder="contactMessagePh" placeholder="Tell me about your project or idea..." rows="5" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="form-submit-btn" data-i18n="contactBtn">Send Message</button>
+              <p class="form-helper"><span aria-hidden="true"># </span><span data-i18n="contactHelper">I usually reply within 24 hours</span></p>
+            </div>
+            <div class="form-toast" id="form-toast" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="panel channels" data-reveal>
+          <span class="panel-title" aria-hidden="true">~/.contacts</span>
+          <p class="sh-comment"><span aria-hidden="true"># </span><span data-i18n="contactChannels">or reach me directly</span></p>
+          <ul class="channel-list">
+            <li>
+              <a href="https://github.com/DavidFG16" target="_blank" rel="noopener noreferrer" class="channel">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                <span class="channel-name">GitHub</span><span class="channel-handle">/DavidFG16</span><span class="channel-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/davidfgamboa/" target="_blank" rel="noopener noreferrer" class="channel">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                <span class="channel-name">LinkedIn</span><span class="channel-handle">/in/davidfgamboa</span><span class="channel-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/573216385433" target="_blank" rel="noopener noreferrer" class="channel" data-i18n-title="footerWhatsApp" title="Contact me on WhatsApp">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span class="channel-name">WhatsApp</span><span class="channel-handle" data-i18n="footerWhatsApp">Contact me on WhatsApp</span><span class="channel-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+          <div class="mail-art">
+<pre aria-hidden="true">+--------------------+
+|\                  /|
+| \                / |
+|  \              /  |
+|   \____________/   |
+|                    |
++--------------------+</pre>
+            <p class="sh-comment"><span aria-hidden="true"># </span><span data-i18n="contactVia">messages are delivered via EmailJS</span></p>
           </div>
-          <div class="form-group">
-            <label for="message" data-i18n="contactMessage">Message</label>
-            <textarea id="message" name="message" data-i18n-placeholder="contactMessagePh" placeholder="Tell me about your project or idea..." required></textarea>
-          </div>
-          <button type="submit" class="form-submit-btn" data-i18n="contactBtn">Send Message</button>
-          <div class="form-toast" id="form-toast"></div>
-          <p class="form-helper" data-i18n="contactHelper">I usually reply within 24 hours</p>
-        </form>
+          <p class="channels-status"><span class="dot" aria-hidden="true"></span><span data-i18n="heroBadge">Available for opportunities</span></p>
+        </aside>
       </div>
     </div>
   </section>
+  </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer>
-    <div class="footer-glow"></div>
-    <div class="footer-content">
-      <p class="footer-text" data-i18n="footerText">&copy; 2026 David Gamboa. All Rights Reserved.</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd">exit</span></p>
+        <p class="footer-text" data-i18n="footerText">&copy; 2026 David Gamboa. All Rights Reserved.</p>
+        <p class="footer-process" aria-hidden="true" data-i18n="footerProcess">[Process completed]</p>
+      </div>
       <div class="footer-links">
         <a href="https://github.com/DavidFG16" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/davidfgamboa/" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
         <a href="https://wa.me/573216385433" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="WhatsApp" data-i18n-title="footerWhatsApp" title="Contact me on WhatsApp">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
         </a>
       </div>
     </div>
   </footer>
 
   <!-- Back to Top -->
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" data-i18n-aria-label="backToTop">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
   </button>
 
-  <script src="i18n.js?v=5"></script>
+  <!-- ==================== INTERACTIVE TERMINAL (toggle with / or Ctrl+K) ==================== -->
+  <div class="cli" id="cli" role="dialog" aria-modal="false" aria-labelledby="cli-title" hidden>
+    <div class="window cli-window">
+      <div class="window-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 class="window-title" id="cli-title"><span aria-hidden="true">david@devops: ~ — </span><span data-i18n="termTitle">interactive shell</span></h2>
+        <button class="cli-close" id="cli-close" type="button" aria-label="Close terminal" data-i18n-aria-label="termClose"><kbd aria-hidden="true">esc</kbd><span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="cli-body" id="cli-body" data-lenis-prevent>
+        <div class="cli-log" id="cli-log" role="log" aria-live="polite"></div>
+        <form class="sh-prompt cli-form" id="cli-form" autocomplete="off">
+          <span class="ps1-wrap" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span></span>
+          <label for="cli-input" class="sr-only" data-i18n="termInputLabel">Type a command</label>
+          <input id="cli-input" class="live-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go" />
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js?v=6"></script>
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
-  <script src="script.js?v=5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/TextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script src="script.js?v=6"></script>
+  <script src="terminal.js?v=6"></script>
 </body>
 </html>
