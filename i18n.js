@@ -79,7 +79,7 @@ const translations = {
     // Short one-liners for the visual project layouts
     proj1Short: 'A Boto3 script that provisions an EC2 instance behind an Application Load Balancer.',
     proj2Short: 'Every push builds a Docker image and ships it to Amazon ECR.',
-    proj3Short: 'This site: no frameworks, containerized with Docker + Nginx, shipped by CI/CD.',
+    proj3Short: 'This site, no frameworks: CI builds an Nginx image for Docker Hub while GitHub Pages serves it live.',
     // Projects TUI explorer (repo list + topology)
     projTablistLabel: 'Project repositories',
     projPaneLegend: 'legend',
@@ -263,7 +263,7 @@ const translations = {
     // Descripciones cortas para los layouts visuales de proyectos
     proj1Short: 'Script en Boto3 que levanta una instancia EC2 detrás de un Application Load Balancer.',
     proj2Short: 'Cada push construye una imagen Docker y la publica en Amazon ECR.',
-    proj3Short: 'Este sitio: sin frameworks, en contenedor Docker + Nginx y desplegado con CI/CD.',
+    proj3Short: 'Este sitio, sin frameworks: CI construye una imagen Nginx para Docker Hub y GitHub Pages lo sirve en vivo.',
     // Explorador TUI de proyectos (lista de repos + topología)
     projTablistLabel: 'Repositorios de proyectos',
     projPaneLegend: 'leyenda',
