@@ -77,7 +77,7 @@ const translations = {
     projGithub: 'View on GitHub',
     projCode: 'View on GitHub',
     // Short one-liners for the visual project layouts
-    proj1Short: 'A Boto3 script that provisions EC2 instances behind an Application Load Balancer.',
+    proj1Short: 'A Boto3 script that provisions an EC2 instance behind an Application Load Balancer.',
     proj2Short: 'Every push builds a Docker image and ships it to Amazon ECR.',
     proj3Short: 'This site: no frameworks, containerized with Docker + Nginx, shipped by CI/CD.',
     // Projects TUI explorer (repo list + topology)
@@ -261,7 +261,7 @@ const translations = {
     projGithub: 'Ver en GitHub',
     projCode: 'Ver en GitHub',
     // Descripciones cortas para los layouts visuales de proyectos
-    proj1Short: 'Script en Boto3 que levanta instancias EC2 detrás de un Application Load Balancer.',
+    proj1Short: 'Script en Boto3 que levanta una instancia EC2 detrás de un Application Load Balancer.',
     proj2Short: 'Cada push construye una imagen Docker y la publica en Amazon ECR.',
     proj3Short: 'Este sitio: sin frameworks, en contenedor Docker + Nginx y desplegado con CI/CD.',
     // Explorador TUI de proyectos (lista de repos + topología)
