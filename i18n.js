@@ -95,8 +95,60 @@ const translations = {
     btsStep4Desc: 'Deployed and running on the web',
 
     // Footer
-    footerText: '© 2025 David Gamboa. All Rights Reserved.',
+    footerText: '© 2026 David Gamboa. All Rights Reserved.',
     footerWhatsApp: 'Contact me on WhatsApp',
+
+    // Accessibility / chrome (terminal theme)
+    skipLink: 'Skip to content',
+    navMenu: 'Toggle menu',
+    navLang: 'Switch language',
+    navTerminal: 'Open interactive terminal',
+    backToTop: 'Back to top',
+
+    // Hero terminal
+    heroLastLogin: 'Last login: {date} on ttys001',
+    heroSkip: 'skip intro',
+    heroTip: 'tip: type a command below, or press / anywhere',
+    heroCliPh: "type 'help' and press Enter",
+    heroPreview: 'preview',
+
+    // Interactive terminal
+    termTitle: 'interactive shell',
+    termClose: 'Close terminal',
+    termInputLabel: 'Type a command',
+    termWelcome: "Welcome to david@devops. Type 'help' to list the available commands.",
+    termHelpTitle: 'Available commands (type them or click):',
+    termHelpHelp: 'show this help',
+    termHelpGoto: 'jump to {section}',
+    termHelpLs: 'list sections',
+    termHelpCv: 'open my CV (PDF)',
+    termHelpSocial: 'list my social links',
+    termHelpWhoami: 'print who I am',
+    termHelpLang: 'switch language',
+    termHelpClear: 'clear the screen',
+    termHelpExit: 'close this terminal',
+    termNavigating: 'navigating to {section}…',
+    termOpening: 'opening {file}…',
+    termLangSet: 'language set to {lang}',
+    termLangUsage: 'usage: lang en | es',
+    termNotFound: "command not found: {cmd} — type 'help'",
+    termCdError: 'cd: no such file or directory: {dir}',
+    termSudo: "nice try, no root here. Try 'contact' instead.",
+
+    // Section extras
+    expDateLabel: 'Date:',
+    expQuiltStatus: 'active (running) since April 2026',
+    projHint: 'select an entry to collapse or expand it',
+    projStack: 'stack',
+    skillsSummary: '3 directories, 30 files',
+    btsTrigger: 'triggered by push to main',
+    btsQueued: 'queued',
+    btsRunning: 'running',
+    btsSuccess: 'success',
+    btsDone: 'pipeline completed successfully',
+    contactChannels: 'or reach me directly',
+    contactVia: 'messages are delivered via EmailJS',
+    footerProcess: '[Process completed]',
   },
 
   es: {
@@ -194,5 +246,57 @@ const translations = {
     // Footer
     footerText: '© 2026 David Gamboa. Todos los derechos reservados.',
     footerWhatsApp: 'Contáctame por WhatsApp',
+
+    // Accesibilidad / interfaz (tema terminal)
+    skipLink: 'Saltar al contenido',
+    navMenu: 'Abrir o cerrar menú',
+    navLang: 'Cambiar idioma',
+    navTerminal: 'Abrir terminal interactiva',
+    backToTop: 'Volver arriba',
+
+    // Terminal del hero
+    heroLastLogin: 'Último inicio de sesión: {date} en ttys001',
+    heroSkip: 'saltar intro',
+    heroTip: 'tip: escribe un comando abajo o pulsa / en cualquier lugar',
+    heroCliPh: "escribe 'help' y pulsa Enter",
+    heroPreview: 'vista previa',
+
+    // Terminal interactiva
+    termTitle: 'shell interactiva',
+    termClose: 'Cerrar terminal',
+    termInputLabel: 'Escribe un comando',
+    termWelcome: "Bienvenido a david@devops. Escribe 'help' para ver los comandos disponibles.",
+    termHelpTitle: 'Comandos disponibles (escríbelos o haz clic):',
+    termHelpHelp: 'muestra esta ayuda',
+    termHelpGoto: 'ir a {section}',
+    termHelpLs: 'listar secciones',
+    termHelpCv: 'abrir mi CV (PDF)',
+    termHelpSocial: 'mostrar mis redes',
+    termHelpWhoami: 'mostrar quién soy',
+    termHelpLang: 'cambiar idioma',
+    termHelpClear: 'limpiar la pantalla',
+    termHelpExit: 'cerrar esta terminal',
+    termNavigating: 'navegando a {section}…',
+    termOpening: 'abriendo {file}…',
+    termLangSet: 'idioma cambiado a {lang}',
+    termLangUsage: 'uso: lang en | es',
+    termNotFound: "comando no encontrado: {cmd} — escribe 'help'",
+    termCdError: 'cd: no existe el archivo o directorio: {dir}',
+    termSudo: "buen intento, aquí no hay root. Prueba 'contact'.",
+
+    // Extras de secciones
+    expDateLabel: 'Fecha:',
+    expQuiltStatus: 'activo (en ejecución) desde abril de 2026',
+    projHint: 'selecciona una entrada para contraerla o expandirla',
+    projStack: 'stack',
+    skillsSummary: '3 directorios, 30 archivos',
+    btsTrigger: 'disparado por push a main',
+    btsQueued: 'en cola',
+    btsRunning: 'en ejecución',
+    btsSuccess: 'completado',
+    btsDone: 'pipeline completado con éxito',
+    contactChannels: 'o escríbeme directamente',
+    contactVia: 'los mensajes se envían a través de EmailJS',
+    footerProcess: '[Proceso completado]',
   },
 };

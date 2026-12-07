@@ -1,274 +1,467 @@
-/* ===========================
-   RESPONSIVE: 1200px
-   =========================== */
-@media (max-width: 1200px) {
-  :root {
-    --fs-hero: clamp(2.2rem, 5vw, 3.5rem);
-    --fs-4xl: 2.25rem;
-  }
+/* =========================================================
+   RESPONSIVE — terminal theme
+   ========================================================= */
 
-  .about-content {
-    gap: 40px;
+/* Large laptops */
+@media (max-width: 1180px) {
+  .nav-links a {
+    padding: 5px 8px;
   }
-
-  .projects-grid {
-    gap: 24px;
-  }
-
-  .skills-categories {
-    gap: 20px;
+  .hero-panes {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
 }
 
-/* ===========================
-   RESPONSIVE: 900px
-   =========================== */
-@media (max-width: 900px) {
-  :root {
-    --section-padding: 80px 0;
+/* Short desktop viewports (e.g. 1280x720): compact the hero window */
+@media (min-width: 961px) and (max-height: 820px) {
+  #hero {
+    padding-top: calc(var(--nav-h) + 18px);
+    padding-bottom: 24px;
   }
-
-  /* Hero Section */
-  .hero-content {
-    flex-direction: column-reverse;
-    justify-content: center;
-    gap: 40px;
-    padding-top: 40px;
+  .pane-shell {
+    padding: 12px 28px 16px;
   }
-
-  .hero-text-container {
-    text-align: center;
+  #last-login {
+    display: none;
   }
-
-  .hero-badge {
-    margin: 0 auto 28px;
+  .sh-step {
+    margin-top: 8px;
   }
-
-  .hero-buttons {
-    justify-content: center;
+  .sh-step:first-of-type {
+    margin-top: 0;
   }
+  .hero-title {
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+  }
+  .hero-subtitle {
+    line-height: 1.6;
+  }
+  .hero-buttons .btn {
+    height: 42px;
+  }
+  .sh-step-live {
+    margin-top: 10px;
+  }
+  .scroll-cue {
+    display: none;
+  }
+}
 
-  /* Navigation */
+/* Tablets / small laptops: collapse nav, stack hero panes */
+@media (max-width: 960px) {
   .nav-links {
     display: none;
   }
-
   .hamburger {
-    display: flex;
+    display: inline-flex;
+  }
+  .nav-right {
+    margin-left: auto !important;
   }
 
-  /* About */
-  .about-content {
-    grid-template-columns: 1fr;
-    gap: 48px;
+  #hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-h) + 28px);
+  }
+  .hero-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane-shell {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .preview-frame {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    max-height: 420px;
   }
 
-  .about-text {
-    order: 1;
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .about-icon-grid {
-    order: 2;
+  .commit-card {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
   }
 
-  /* Projects */
-  .projects-grid {
-    flex-direction: column;
-    max-width: 640px;
-    margin: 0 auto;
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skills-grid .tree-panel:first-child {
+    grid-row: span 2;
   }
 
-  .project-card {
-    max-width: 100%;
-    flex: 1 1 100%;
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .project-card {
-    padding: 28px;
-  }
-
-  .project-title {
-    font-size: var(--fs-lg);
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-
-  .project-tags {
-    gap: 6px;
-  }
-
-  /* Skills */
-  .skills-categories {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* Behind the Scenes */
-  .pipeline-flow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
-    gap: 20px;
-  }
-
-  .pipeline-connector {
+  .stage:nth-child(2n)::after {
     display: none;
   }
 
-  .pipeline-step {
-    padding: 24px 20px;
+  .proj-body-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-main {
+    padding: 4px 24px 0;
+  }
+  .proj-side {
+    padding: 18px 24px 24px 86px;
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 54px;
+  }
+  body {
+    font-size: 14px;
+  }
+  .container,
+  .nav-container {
+    padding: 0 16px;
+  }
+  .nav-container {
+    gap: 10px;
+  }
+  .nav-logo {
+    font-size: 14px;
+  }
+  .nav-logo .cursor {
+    display: none;
+  }
+  .term-btn kbd {
+    display: none;
+  }
+  .term-btn,
+  .lang-toggle {
+    padding: 0 8px;
   }
 
-  /* Timeline */
-  .timeline {
-    padding-left: 30px;
+  /* lighter CRT on small screens */
+  .crt {
+    opacity: 0.6;
   }
 
-  .timeline-dot {
-    left: -37px;
+  #hero {
+    padding: calc(var(--nav-h) + 18px) 0 28px;
+  }
+  .hero-window {
+    border-radius: 10px;
+  }
+  .hero-window .window-title {
+    display: none;
+  }
+  .pane-shell {
+    padding: 14px 16px 18px;
+  }
+  .sh-prompt,
+  .sh-line {
+    font-size: 13px;
+  }
+  .sh-step {
+    margin-top: 10px;
+  }
+  .hero-name {
+    font-size: 15px;
+  }
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  .hero-subtitle {
+    font-size: 14px;
+  }
+  .hero-support {
+    font-size: 13px;
+  }
+  .hero-buttons {
+    gap: 10px;
+  }
+  .hero-buttons .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .live-input {
+    font-size: 16px; /* prevents iOS zoom on focus */
+  }
+  .sh-live .ps1,
+  .sh-live .ps1-sep {
+    display: none;
+  }
+  .preview-frame {
+    margin: 12px;
+    aspect-ratio: 1 / 1;
+    max-height: 360px;
+  }
+  .preview-meta {
+    display: none;
+  }
+  .window-status .st-win:not(.st-win-active),
+  .window-status .st-host {
+    display: none;
+  }
+  .scroll-cue {
+    display: none;
+  }
+
+  /* Sections */
+  .section {
+    padding: 76px 0 16px;
+  }
+  .section-head {
+    margin-bottom: 34px;
+  }
+  .cmd {
+    font-size: 13px;
+  }
+  .cmd .ps1,
+  .cmd .ps1-sep {
+    display: none;
+  }
+  .section-title {
+    font-size: 1.9rem;
+  }
+  .section-subtitle {
+    font-size: 14px;
+  }
+  .panel {
+    padding: 24px 16px 18px;
+  }
+
+  /* About */
+  .vim-body {
+    padding: 24px 14px 8px 0;
+  }
+  .vim-line {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .vim-num {
+    padding-right: 10px;
+    font-size: 12px;
+  }
+  .vim-tilde span {
+    padding-left: 14px;
+  }
+  .vim-line p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .vim-status span:nth-child(n + 4):not(.vim-pos) {
+    display: none;
+  }
+  .neofetch {
+    padding: 26px 16px 20px;
+  }
+
+  /* Experience */
+  .gitlog {
+    padding-left: 28px;
+  }
+  .gitlog-line {
+    left: 6px;
+  }
+  .commit-node {
+    left: -29px;
     width: 14px;
     height: 14px;
+    top: 21px;
+  }
+  .commit-card {
+    padding: 16px 16px 18px;
+  }
+  .commit-msg {
+    padding-left: 12px;
+    font-size: 14px;
   }
 
-  .timeline-card {
-    padding: 24px;
+  /* Projects */
+  .ls-row {
+    grid-template-columns: minmax(0, 1fr) 2ch;
+    padding: 6px 16px;
+  }
+  .ls-perm,
+  .ls-owner,
+  .ls-group {
+    display: none;
+  }
+  .proj-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 2px 16px 0;
+  }
+  .project-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .proj-side {
+    padding: 16px 16px 22px;
+  }
+  .ls-hint {
+    padding: 12px 16px 2px;
+  }
+
+  /* Skills */
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .skills-grid .tree-panel:first-child {
+    grid-row: auto;
+  }
+  .tree {
+    columns: 2;
+    column-gap: 8px;
+  }
+  .tree li {
+    break-inside: avoid;
+    padding: 4px 0 4px 19px;
+    gap: 7px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  .tree li::after {
+    width: 10px;
+  }
+  .ti {
+    width: 20px;
+    height: 20px;
+  }
+  .ti i {
+    font-size: 13px;
+  }
+  .ti img,
+  .ti svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Pipeline */
+  .run {
+    padding: 26px 16px 18px;
+  }
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .stage:not(:last-child)::after,
+  .stage:nth-child(2n):not(:last-child)::after {
+    display: block;
+    top: auto;
+    bottom: -19px;
+    right: auto;
+    left: 24px;
+    width: 2px;
+    height: 18px;
   }
 
   /* Contact */
   .contact-form {
-    padding: 32px;
+    padding: 20px 16px 22px;
+  }
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  .form-group {
+    display: grid;
+    gap: 2px;
+  }
+  .form-group-msg textarea {
+    margin-top: 6px;
+  }
+  .form-toast {
+    margin-top: -18px;
+  }
+  .form-group input {
+    font-size: 16px;
+  }
+  .form-group-msg textarea {
+    font-size: 16px;
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-submit-btn {
+    justify-content: center;
+  }
+  .channels {
+    padding: 24px 10px 14px;
+  }
+  .mail-art pre {
+    display: none;
+  }
+  .mail-art {
+    padding: 0 8px 14px;
+    text-align: left;
   }
 
   /* Footer */
-  .footer-content {
+  .footer {
+    margin-top: 60px;
+    padding-bottom: 90px;
+  }
+  .footer-inner {
     flex-direction: column;
-    gap: 24px;
-    text-align: center;
+    align-items: flex-start;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* Terminal drawer becomes a bottom sheet */
+  .cli {
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    transform: translateY(24px);
+  }
+  .cli.is-open {
+    transform: none;
+  }
+  .cli-window {
+    border-radius: 12px 12px 0 0;
+    border-bottom: 0;
+  }
+  .cli .window-title {
+    max-width: 50%;
+  }
+  .cli-body {
+    height: min(420px, 62vh);
+    height: min(420px, 62dvh);
+    padding: 12px 14px 14px;
+    font-size: 13px;
+  }
+  .cli-form .live-input {
+    font-size: 16px;
+  }
+  .cli-form .ps1,
+  .cli-form .ps1-sep {
+    display: none;
+  }
+  .cli-help {
+    column-gap: 14px;
   }
 }
 
-/* ===========================
-   RESPONSIVE: 600px
-   =========================== */
-@media (max-width: 600px) {
-  :root {
-    --section-padding: 60px 0;
-    --fs-4xl: 1.875rem;
-    --fs-3xl: 1.5rem;
+/* Very small phones */
+@media (max-width: 380px) {
+  .nav-logo .logo-path {
+    display: none;
   }
-
-  .hero-content {
-    padding: 0 16px;
-  }
-
   .hero-title {
-    letter-spacing: -1px;
+    font-size: 1.85rem;
   }
-
-  .hero-subtitle {
-    font-size: var(--fs-base);
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-buttons a {
-    width: 100%;
-    max-width: 280px;
-    text-align: center;
-  }
-
-  .hero-image-container {
-    max-width: 280px;
-  }
-
-  .scroll-line {
-    height: 30px;
-  }
-
-  /* About icons */
-  .about-icon-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .about-icon-card {
-    padding: 20px 16px;
-  }
-
-  /* Skills */
-  .skills-categories {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  /* Behind the Scenes */
-  .pipeline-flow {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 16px;
-  }
-
-  .skill-category {
-    padding: 24px 20px;
-  }
-
-  /* Section headers */
-  .section-header {
-    margin-bottom: 40px;
-  }
-
-  .section-title {
-    font-size: var(--fs-3xl);
-  }
-
-  /* Timeline */
-  .timeline {
-    padding-left: 24px;
-  }
-
-  .timeline-dot {
-    left: -31px;
-    width: 12px;
-    height: 12px;
-  }
-
-  .timeline-role {
-    font-size: var(--fs-xl);
-  }
-
-  .timeline-card {
-    padding: 20px;
-  }
-
-  /* Contact form */
-  .contact-form {
-    padding: 24px;
-  }
-
-  /* Project cards */
-  .project-card {
-    padding: 24px;
-  }
-
-  .project-title {
-    font-size: var(--fs-lg);
-  }
-}
-
-/* ===========================
-   RESPONSIVE: 400px (small phones)
-   =========================== */
-@media (max-width: 400px) {
-  .about-icon-grid {
-    grid-template-columns: 1fr;
-  }
-
-
-
-  .nav-logo {
-    font-size: var(--fs-lg);
+  .tree {
+    columns: 1;
   }
 }
