@@ -95,7 +95,7 @@ const translations = {
     btsStep4Desc: 'Deployed and running on the web',
 
     // Footer
-    footerText: '© 2025 David Gamboa. All Rights Reserved.',
+    footerText: '© 2026 David Gamboa. All Rights Reserved.',
     footerWhatsApp: 'Contact me on WhatsApp',
 
     // Accessibility / chrome (terminal theme)
