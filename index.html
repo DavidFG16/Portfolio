@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,400&display=swap" />
-  <link rel="stylesheet" href="style.css?v=12" />
-  <link rel="stylesheet" href="mediaqueries.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="mediaqueries.css?v=13" />
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" />
@@ -369,122 +369,187 @@
   <section id="projects" class="section" aria-labelledby="projects-title" data-section>
     <div class="container">
       <header class="section-head">
-        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="ls -la ~/projects">ls -la ~/projects</span></p>
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="lazygit ~/projects">lazygit ~/projects</span></p>
         <span class="section-label" data-i18n="projLabel">Featured Work</span>
         <h2 class="section-title" id="projects-title" data-i18n="projTitle">Projects</h2>
         <p class="section-subtitle" data-i18n="projSubtitle">Real-world cloud infrastructure and automation solutions</p>
       </header>
 
-      <div class="ls panel" data-reveal>
-        <span class="panel-title" aria-hidden="true">~/projects</span>
-        <p class="ls-row ls-row-dim" aria-hidden="true"><span class="ls-perm">drwxr-xr-x</span><span class="ls-owner">david</span><span class="ls-group">staff</span><span class="ls-name">./</span></p>
-        <p class="ls-row ls-row-dim" aria-hidden="true"><span class="ls-perm">drwxr-xr-x</span><span class="ls-owner">david</span><span class="ls-group">staff</span><span class="ls-name">../</span></p>
+      <!-- TUI explorer: repo list (tabs) + live architecture topology (tab panels) -->
+      <div class="window pexp" id="pexp" data-reveal>
+        <div class="window-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-title" aria-hidden="true">lazygit — ~/projects</span>
+        </div>
 
-        <article class="proj project-card" data-reveal-row>
-          <button class="ls-row proj-toggle" type="button" aria-expanded="true" aria-controls="proj-body-1">
-            <span class="ls-perm" aria-hidden="true">drwxr-xr-x</span><span class="ls-owner" aria-hidden="true">david</span><span class="ls-group" aria-hidden="true">staff</span><span class="ls-name">aws-titanfolio-alb-ec2-boto3/</span><span class="ls-chev" aria-hidden="true"></span>
-          </button>
-          <div class="proj-body is-open" id="proj-body-1">
-            <div class="proj-body-inner">
-              <div class="proj-main">
-                <div class="project-icon" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                </div>
-                <div>
-                  <h3 class="project-title">AWS Titanfolio – EC2 + ALB + Boto3 Infrastructure Automation</h3>
-                  <p class="project-description" data-i18n="proj1Desc">Infrastructure automation project that deploys a scalable architecture using EC2, Application Load Balancer, and Boto3 scripting.</p>
-                </div>
-              </div>
-              <div class="proj-side">
-                <p class="proj-side-label"><span aria-hidden="true"># </span><span data-i18n="projStack">stack</span></p>
-                <ul class="project-tags">
-                  <li class="project-tag">AWS</li>
-                  <li class="project-tag">EC2</li>
-                  <li class="project-tag">ALB</li>
-                  <li class="project-tag">Boto3</li>
-                  <li class="project-tag">Python</li>
-                </ul>
-                <a href="https://github.com/DavidFG16/aws-titanfolio-alb-ec2-boto3" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                  <span data-i18n="projGithub">View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+        <div class="pexp-body">
+          <div class="pexp-side">
+            <div class="pexp-pane pexp-pane--repos">
+              <span class="panel-title" aria-hidden="true">repos</span>
+              <span class="panel-count" aria-hidden="true"><span id="pexp-count">1</span>/3</span>
+              <p class="pexp-pick" aria-hidden="true"><span class="pexp-pick-hash"># </span><span data-i18n="projPickHint">select a repo</span> <span class="pexp-pick-arrow">↓</span></p>
+              <div class="pexp-list" role="tablist" aria-orientation="vertical" aria-label="Project repositories" data-i18n-aria-label="projTablistLabel">
+                <button class="pexp-tab" type="button" role="tab" id="ptab-1" aria-selected="true" aria-controls="ppanel-1" tabindex="0" data-path="aws-titanfolio-alb-ec2-boto3">
+                  <span class="pexp-tab-caret" aria-hidden="true">&gt;</span>
+                  <span class="pexp-tab-key" aria-hidden="true">1</span>
+                  <span class="pexp-tab-text">
+                    <span class="pexp-tab-name"><span class="pexp-tab-pfx">aws-</span>titanfolio/</span>
+                    <span class="pexp-tab-meta" aria-hidden="true">python · boto3 · alb</span>
+                  </span>
+                  <span class="pexp-tab-bar" aria-hidden="true"><span class="pexp-tab-fill"></span></span>
+                </button>
+                <button class="pexp-tab" type="button" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel-2" tabindex="-1" data-path="aws-ecr-github-actions-ci-cd">
+                  <span class="pexp-tab-caret" aria-hidden="true">&gt;</span>
+                  <span class="pexp-tab-key" aria-hidden="true">2</span>
+                  <span class="pexp-tab-text">
+                    <span class="pexp-tab-name"><span class="pexp-tab-pfx">aws-</span>ecr-ci-cd/</span>
+                    <span class="pexp-tab-meta" aria-hidden="true">java · actions · docker</span>
+                  </span>
+                  <span class="pexp-tab-bar" aria-hidden="true"><span class="pexp-tab-fill"></span></span>
+                </button>
+                <button class="pexp-tab" type="button" role="tab" id="ptab-3" aria-selected="false" aria-controls="ppanel-3" tabindex="-1" data-path="Portfolio">
+                  <span class="pexp-tab-caret" aria-hidden="true">&gt;</span>
+                  <span class="pexp-tab-key" aria-hidden="true">3</span>
+                  <span class="pexp-tab-text">
+                    <span class="pexp-tab-name">portfolio/</span>
+                    <span class="pexp-tab-meta" aria-hidden="true">html · nginx · pages</span>
+                  </span>
+                  <span class="pexp-tab-bar" aria-hidden="true"><span class="pexp-tab-fill"></span></span>
+                </button>
               </div>
             </div>
-          </div>
-        </article>
 
-        <article class="proj project-card" data-reveal-row>
-          <button class="ls-row proj-toggle" type="button" aria-expanded="true" aria-controls="proj-body-2">
-            <span class="ls-perm" aria-hidden="true">drwxr-xr-x</span><span class="ls-owner" aria-hidden="true">david</span><span class="ls-group" aria-hidden="true">staff</span><span class="ls-name">aws-ecr-github-actions-ci-cd/</span><span class="ls-chev" aria-hidden="true"></span>
-          </button>
-          <div class="proj-body is-open" id="proj-body-2">
-            <div class="proj-body-inner">
-              <div class="proj-main">
-                <div class="project-icon" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                </div>
-                <div>
-                  <h3 class="project-title">AWS ECR CI/CD Pipeline with GitHub Actions</h3>
-                  <p class="project-description" data-i18n="proj2Desc">CI/CD pipeline that builds and pushes Docker images to AWS ECR using GitHub Actions for automated container registry management.</p>
-                </div>
-              </div>
-              <div class="proj-side">
-                <p class="proj-side-label"><span aria-hidden="true"># </span><span data-i18n="projStack">stack</span></p>
-                <ul class="project-tags">
-                  <li class="project-tag">AWS ECR</li>
-                  <li class="project-tag">Docker</li>
-                  <li class="project-tag">GitHub Actions</li>
-                  <li class="project-tag">CI/CD</li>
-                </ul>
-                <a href="https://github.com/DavidFG16/aws-ecr-github-actions-ci-cd" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                  <span data-i18n="projGithub">View on GitHub</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+            <div class="pexp-pane pexp-pane--legend" aria-hidden="true">
+              <span class="panel-title" data-i18n="projPaneLegend">legend</span>
+              <ul class="pexp-legend">
+                <li><span class="lg lg-flow"></span><span data-i18n="projLegendFlow">data flow</span></li>
+                <li><span class="lg lg-prov"></span><span data-i18n="projLegendProv">provisions</span></li>
+                <li><span class="lg lg-scope"></span><span data-i18n="projLegendScope">scope</span></li>
+              </ul>
             </div>
           </div>
-        </article>
 
-        <article class="proj project-card" data-reveal-row>
-          <button class="ls-row proj-toggle" type="button" aria-expanded="true" aria-controls="proj-body-3">
-            <span class="ls-perm" aria-hidden="true">drwxr-xr-x</span><span class="ls-owner" aria-hidden="true">david</span><span class="ls-group" aria-hidden="true">staff</span><span class="ls-name">Portfolio/</span><span class="ls-chev" aria-hidden="true"></span>
-          </button>
-          <div class="proj-body is-open" id="proj-body-3">
-            <div class="proj-body-inner">
-              <div class="proj-main">
-                <div class="project-icon" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <div class="pexp-pane pexp-pane--main">
+            <span class="panel-title" aria-hidden="true" data-i18n="projPaneTopo">topology</span>
+            <div class="pexp-nav">
+              <button class="pexp-step-btn" type="button" id="pexp-prev" aria-label="Previous project" data-i18n-aria-label="projPrevAria"><span class="pexp-chip"><span aria-hidden="true">‹</span><span class="pexp-step-txt" data-i18n="projPrev">prev</span></span></button>
+              <span class="pexp-step" aria-hidden="true"><span id="pexp-step-cur">01</span> / 03</span>
+              <button class="pexp-step-btn" type="button" id="pexp-next" aria-label="Next project" data-i18n-aria-label="projNextAria"><span class="pexp-chip"><span class="pexp-step-txt" data-i18n="projNext">next</span><span aria-hidden="true">›</span></span></button>
+            </div>
+            <div class="pexp-panels">
+
+              <!-- 1 · AWS Titanfolio: client -> ALB -> EC2, everything provisioned by a Boto3 script -->
+              <div class="pexp-panel" role="tabpanel" id="ppanel-1" aria-labelledby="ptab-1">
+                <div class="pexp-canvas">
+                  <div class="topo topo--titan" aria-hidden="true" data-edges="client>alb, alb>ec2, boto3>alb:d, boto3>ec2:d:hv" data-walk="boto3>alb boto3>ec2 | client>alb alb>ec2">
+                    <div class="topo-grid">
+                      <span class="tgroup" data-group="alb ec2"><span class="tgroup-label">default vpc</span></span>
+                      <div class="tnode tnode--ghost" data-node="client"><i class="fa-solid fa-user"></i><span class="tnode-label" data-i18n="topoClient">client</span><span class="tnode-sub">http :80</span></div>
+                      <div class="tnode" data-node="alb"><i class="fa-solid fa-network-wired"></i><span class="tnode-label">ALB</span><span class="tnode-sub">target group</span></div>
+                      <div class="tnode" data-node="ec2"><i class="fa-solid fa-server"></i><span class="tnode-label">EC2</span><span class="tnode-sub">t2.micro · apache</span></div>
+                      <div class="tnode tnode--src" data-node="boto3"><i class="devicon-python-plain colored"></i><span class="tnode-label">boto3</span><span class="tnode-sub">deploy_web_ec2_alb.py</span></div>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h3 class="project-title" data-i18n="proj3Title">DevOps Portfolio Website</h3>
-                  <p class="project-description" data-i18n="proj3Desc">This is my personal portfolio built without frontend frameworks, focused on performance, clean design, and real-world DevOps practices. The project is containerized using Docker and automated with CI/CD pipelines, demonstrating how a simple static site can be transformed into a deployable system.</p>
+                <div class="pexp-info">
+                  <div class="pexp-info-text">
+                    <h3 class="pexp-title"><span class="pexp-title-idx" aria-hidden="true">01</span><span class="pexp-title-text">AWS Titanfolio</span></h3>
+                    <p class="pexp-desc" data-i18n="proj1Short">A Boto3 script that provisions an EC2 instance behind an Application Load Balancer.</p>
+                  </div>
+                  <ul class="project-tags">
+                    <li class="project-tag">AWS</li>
+                    <li class="project-tag">EC2</li>
+                    <li class="project-tag">ALB</li>
+                    <li class="project-tag">Boto3</li>
+                    <li class="project-tag">Python</li>
+                  </ul>
+                  <a href="https://github.com/DavidFG16/aws-titanfolio-alb-ec2-boto3" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <span data-i18n="projGithub">View on GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
-              <div class="proj-side">
-                <p class="proj-side-label"><span aria-hidden="true"># </span><span data-i18n="projStack">stack</span></p>
-                <ul class="project-tags">
-                  <li class="project-tag">HTML</li>
-                  <li class="project-tag">CSS</li>
-                  <li class="project-tag">JavaScript</li>
-                  <li class="project-tag">Docker</li>
-                  <li class="project-tag">Nginx</li>
-                  <li class="project-tag">GitHub Actions</li>
-                  <li class="project-tag">EmailJS</li>
-                  <li class="project-tag">CI/CD Pipeline</li>
-                </ul>
-                <a href="https://github.com/DavidFG16/Portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                  <span data-i18n="projCode">View Code</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+
+              <!-- 2 · ECR CI/CD: push -> [maven build/test -> trivy -> docker build] -> ECR -->
+              <div class="pexp-panel" role="tabpanel" id="ppanel-2" aria-labelledby="ptab-2" hidden>
+                <div class="pexp-canvas">
+                  <div class="topo topo--ecr" aria-hidden="true" data-edges="git>mvn, mvn>trivy, trivy>docker, docker>ecr" data-walk="git>mvn mvn>trivy trivy>docker docker>ecr">
+                    <div class="topo-grid">
+                      <span class="tgroup" data-group="mvn trivy docker"><span class="tgroup-label">github actions</span></span>
+                      <div class="tnode tnode--src" data-node="git"><i class="devicon-git-plain colored"></i><span class="tnode-label">git push</span><span class="tnode-sub">main</span></div>
+                      <div class="tnode" data-node="mvn"><i class="devicon-maven-plain colored"></i><span class="tnode-label">maven</span><span class="tnode-sub">build · test</span></div>
+                      <div class="tnode" data-node="trivy"><i class="fa-solid fa-shield-halved"></i><span class="tnode-label">trivy</span><span class="tnode-sub" data-i18n="topoScan">security scan</span></div>
+                      <div class="tnode" data-node="docker"><i class="devicon-docker-plain colored"></i><span class="tnode-label">docker</span><span class="tnode-sub">multi-stage</span></div>
+                      <div class="tnode tnode--sink" data-node="ecr"><i class="fa-solid fa-box-archive"></i><span class="tnode-label">ECR</span><span class="tnode-sub">:commit-sha</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pexp-info">
+                  <div class="pexp-info-text">
+                    <h3 class="pexp-title"><span class="pexp-title-idx" aria-hidden="true">02</span><span class="pexp-title-text">ECR CI/CD Pipeline</span></h3>
+                    <p class="pexp-desc" data-i18n="proj2Short">Every push builds a Docker image and ships it to Amazon ECR.</p>
+                  </div>
+                  <ul class="project-tags">
+                    <li class="project-tag">AWS ECR</li>
+                    <li class="project-tag">Docker</li>
+                    <li class="project-tag">GitHub Actions</li>
+                    <li class="project-tag">Trivy</li>
+                    <li class="project-tag">CI/CD</li>
+                  </ul>
+                  <a href="https://github.com/DavidFG16/aws-ecr-github-actions-ci-cd" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <span data-i18n="projGithub">View on GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
+
+              <!-- 3 · Portfolio: one push, two paths — GitHub Pages (live site) and an Nginx image on Docker Hub -->
+              <div class="pexp-panel" role="tabpanel" id="ppanel-3" aria-labelledby="ptab-3" hidden>
+                <div class="pexp-canvas">
+                  <div class="topo topo--site" aria-hidden="true" data-edges="git>pages, pages>live, git>docker, docker>hub" data-walk="git>pages git>docker pages>live docker>hub">
+                    <div class="topo-grid">
+                      <span class="tgroup" data-group="docker"><span class="tgroup-label">github actions</span></span>
+                      <div class="tnode tnode--src" data-node="git"><i class="devicon-git-plain colored"></i><span class="tnode-label">git push</span><span class="tnode-sub">main</span></div>
+                      <div class="tnode" data-node="pages"><i class="fa-brands fa-github"></i><span class="tnode-label">GitHub Pages</span><span class="tnode-sub">https · cdn</span></div>
+                      <div class="tnode tnode--sink tnode--live" data-node="live"><i class="fa-solid fa-globe"></i><span class="tnode-label"><span class="live-dot"></span><span data-i18n="topoLive">live</span></span><span class="tnode-sub">davidgamboadevops.com</span></div>
+                      <div class="tnode" data-node="docker"><i class="devicon-docker-plain colored"></i><span class="tnode-label">docker build</span><span class="tnode-sub">nginx:alpine</span></div>
+                      <div class="tnode tnode--sink" data-node="hub"><i class="fa-solid fa-cubes"></i><span class="tnode-label">Docker Hub</span><span class="tnode-sub">:latest · :sha</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pexp-info">
+                  <div class="pexp-info-text">
+                    <h3 class="pexp-title"><span class="pexp-title-idx" aria-hidden="true">03</span><span class="pexp-title-text" data-i18n="proj3Title">DevOps Portfolio Website</span></h3>
+                    <p class="pexp-desc" data-i18n="proj3Short">This site, no frameworks: CI builds an Nginx image for Docker Hub while GitHub Pages serves it live.</p>
+                  </div>
+                  <ul class="project-tags">
+                    <li class="project-tag">HTML/CSS/JS</li>
+                    <li class="project-tag">Docker</li>
+                    <li class="project-tag">Nginx</li>
+                    <li class="project-tag">GitHub Actions</li>
+                    <li class="project-tag">GitHub Pages</li>
+                  </ul>
+                  <a href="https://github.com/DavidFG16/Portfolio" target="_blank" rel="noopener noreferrer" class="project-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <span data-i18n="projGithub">View on GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+
             </div>
           </div>
-        </article>
+        </div>
 
-        <p class="ls-hint"><span aria-hidden="true"># </span><span data-i18n="projHint">select an entry to collapse or expand it</span></p>
+        <div class="window-status pexp-status">
+          <span class="st-session" aria-hidden="true">[projects]</span>
+          <button class="pexp-auto" type="button" id="pexp-auto" aria-pressed="true" aria-label="Autoplay projects" data-i18n-aria-label="projAutoAria"><span class="pexp-auto-icon" aria-hidden="true"></span><span aria-hidden="true">auto</span></button>
+          <span class="pexp-hints" aria-hidden="true" data-i18n-html="projKeysHint"><kbd>↑↓</kbd> select · <kbd>1-3</kbd> jump · <kbd>↵</kbd> open repo</span>
+          <span class="st-spacer"></span>
+          <span class="pexp-path" id="pexp-path" aria-hidden="true">~/projects/aws-titanfolio-alb-ec2-boto3</span>
+        </div>
       </div>
     </div>
   </section>
@@ -764,14 +829,14 @@
     </div>
   </div>
 
-  <script src="i18n.js?v=12"></script>
+  <script src="i18n.js?v=13"></script>
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/TextPlugin.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-  <script src="script.js?v=12"></script>
-  <script src="terminal.js?v=12"></script>
+  <script src="script.js?v=13"></script>
+  <script src="terminal.js?v=13"></script>
 </body>
 </html>

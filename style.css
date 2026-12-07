@@ -1626,130 +1626,659 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   background: rgba(var(--accent-rgb), 0.06);
 }
 
-/* ---------- PROJECTS: ls -la listing that expands into cards ---------- */
-.ls {
-  padding: 24px 0 12px;
+/* ---------- PROJECTS: TUI explorer (lazygit-style repo list + live topology) ---------- */
+.pexp {
+  background: var(--panel);
 }
-.ls-row {
+.pexp-body {
   display: grid;
-  grid-template-columns: 11ch 6ch 6ch minmax(0, 1fr) 2ch;
-  column-gap: 20px;
-  align-items: center;
+  grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 16px 16px;
+}
+.pexp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Bordered TUI panes; titles cut into the top border */
+.pexp-pane {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+}
+.pexp-pane > .panel-title,
+.pexp-pane > .panel-count {
+  font-size: 12px;
+  background: var(--panel);
+}
+.pexp-pane > .panel-count {
+  color: var(--fg-mute);
+}
+.pexp-pane--repos {
+  flex: 1;
+  border-color: rgba(var(--accent-rgb), 0.5);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pexp-pane--repos > .panel-title {
+  color: var(--accent);
+}
+.pexp-pane--repos:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.12);
+}
+
+/* Repo list (role=tablist) */
+.pexp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px 8px;
+}
+.pexp-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4ch 3ch minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: baseline;
   width: 100%;
-  padding: 6px 24px;
+  padding: 9px 10px;
   border: 0;
+  border-radius: 4px;
   background: none;
-  font-size: 14px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
   text-align: left;
   color: var(--fg-dim);
-}
-.ls-row-dim {
-  padding-top: 1px;
-  padding-bottom: 1px;
-  color: var(--fg-faint);
-}
-.ls-row-dim .ls-name {
-  color: #3d79a8;
-  font-weight: 400;
-}
-.ls-name {
-  font-weight: 700;
-  color: var(--cyan);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.proj {
-  border-top: 1px solid var(--line);
-  margin-top: 10px;
-}
-.proj + .proj {
-  margin-top: 0;
-}
-.proj-toggle {
-  padding-top: 13px;
-  padding-bottom: 13px;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
-.proj-toggle:hover {
-  background: rgba(87, 199, 255, 0.05);
+.pexp-tab:hover {
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--fg);
 }
-.proj-toggle:hover .ls-name {
+.pexp-tab:hover .pexp-tab-caret {
+  opacity: 0.55;
+  transform: none;
+}
+.pexp-tab:hover .pexp-tab-name {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.proj-toggle:focus-visible {
+.pexp-tab:focus-visible {
   outline-offset: -2px;
 }
-.ls-chev {
-  justify-self: end;
+.pexp-tab[aria-selected="true"] {
+  background: rgba(var(--accent-rgb), 0.16);
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--fg-strong);
 }
-.ls-chev::before {
-  content: "▸";
+.pexp-tab-caret {
+  font-weight: 800;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pexp-tab[aria-selected="true"] .pexp-tab-caret {
+  opacity: 1;
+  transform: none;
+}
+.pexp-tab-key {
+  color: var(--fg-mute);
+}
+.pexp-tab-key::before {
+  content: "[";
+}
+.pexp-tab-key::after {
+  content: "]";
+}
+.pexp-tab[aria-selected="true"] .pexp-tab-key {
+  color: var(--accent);
+}
+.pexp-tab-text {
+  min-width: 0;
+}
+.pexp-tab-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.pexp-tab-meta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--fg-mute);
+}
+.pexp-tab[aria-selected="true"] .pexp-tab-meta {
+  color: var(--fg-dim);
+}
+/* autoplay dwell: fills under the active repo */
+.pexp-tab-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(var(--accent-rgb), 0.18);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.pexp.is-auto .pexp-tab[aria-selected="true"] .pexp-tab-bar {
+  opacity: 1;
+}
+.pexp-tab-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* "# select a repo ↓" */
+.pexp-pick {
+  padding: 16px 16px 0;
+  font-size: 11.5px;
+  color: var(--fg-mute);
+}
+.pexp-pick-arrow {
   display: inline-block;
   color: var(--accent);
-  transition: transform 0.25s ease;
+  animation: pick-bob 1.6s ease-in-out infinite alternate;
 }
-.proj-toggle[aria-expanded="true"] .ls-chev::before {
-  transform: rotate(90deg);
+@keyframes pick-bob {
+  to {
+    transform: translateY(3px);
+  }
 }
-.proj-body {
+
+/* Legend pane */
+.pexp-legend {
+  list-style: none;
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  gap: 9px;
+  padding: 18px 16px 14px;
+  font-size: 12px;
+  color: var(--fg-dim);
 }
-.proj-body.is-open {
-  grid-template-rows: 1fr;
+.pexp-legend li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
-.proj-body-inner {
-  min-height: 0;
-  overflow: hidden;
+.lg {
+  flex: 0 0 26px;
+  height: 10px;
+  position: relative;
+}
+.lg-flow::before,
+.lg-prov::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 4px;
+  top: 50%;
+  border-top: 1.5px solid rgba(var(--accent-rgb), 0.7);
+}
+.lg-flow::after,
+.lg-prov::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -3.5px;
+  border-left: 6px solid rgba(var(--accent-rgb), 0.9);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+.lg-prov::before {
+  border-top: 1.5px dashed rgba(255, 184, 108, 0.75);
+}
+.lg-prov::after {
+  border-left-color: rgba(255, 184, 108, 0.9);
+}
+.lg-scope {
+  border: 1px dashed rgba(87, 199, 255, 0.55);
+  border-radius: 3px;
+  background: rgba(87, 199, 255, 0.05);
+}
+
+/* Main pane: stacked tab panels keep a stable height while switching */
+.pexp-pane--main {
+  display: flex;
+  flex-direction: column;
+}
+.pexp-nav {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  background: var(--panel); /* cuts the border like the pane title */
+  transform: translateY(-50%);
+}
+.pexp-step-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.pexp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb), 0.06);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pexp-step-btn:hover .pexp-chip {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.14);
+  box-shadow: 0 0 16px -4px rgba(var(--accent-rgb), 0.6);
+}
+.pexp-step-btn:focus-visible {
+  outline: none;
+}
+.pexp-step-btn:focus-visible .pexp-chip {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.pexp-step {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--fg-mute);
+  white-space: nowrap;
+}
+#pexp-step-cur {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+.pexp-panels {
+  flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  column-gap: 36px;
 }
-.proj-main {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 18px;
-  padding: 4px 0 26px 24px;
+.pexp-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-.proj-side {
-  padding: 4px 24px 26px 0;
+.pexp-panel[hidden] {
+  display: flex;
+  visibility: hidden;
 }
-.project-icon {
-  width: 44px;
-  height: 44px;
+
+/* Dot-grid canvas the topology is drawn on */
+.pexp-canvas {
+  container: topo / inline-size;
+  position: relative;
+  flex: 1;
+  min-height: 300px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  margin: 24px 10px 0;
+  padding: 36px 20px 30px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 85% at 50% 0%, rgba(var(--accent-rgb), 0.11), transparent 70%),
+    radial-gradient(rgba(141, 153, 166, 0.16) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    #0a0f16;
+}
+
+.topo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.topo-grid {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+.topo-wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+.wire {
+  fill: none;
+  stroke: rgba(var(--accent-rgb), 0.5);
+  stroke-width: 1.5;
+}
+.wire--d {
+  stroke: rgba(255, 184, 108, 0.55);
+  stroke-dasharray: 4 5;
+}
+.ah {
+  fill: rgba(var(--accent-rgb), 0.85);
+}
+.ah--d {
+  fill: rgba(255, 184, 108, 0.85);
+}
+
+/* Walk: a glowing ball hops node to node (transform + opacity only) */
+.pball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #d4ebff;
+  box-shadow: 0 0 4px 1px var(--cyan), 0 0 14px 3px rgba(var(--accent-rgb), 0.75);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.pball--d {
+  background: #ffe8cc;
+  box-shadow: 0 0 4px 1px var(--amber), 0 0 14px 3px rgba(255, 184, 108, 0.6);
+}
+/* a node lights up while the ball is on it */
+.tnode-hit {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5), inset 0 0 16px rgba(var(--accent-rgb), 0.16);
+  opacity: 0;
+  pointer-events: none;
+}
+.tnode-hit--d {
+  border-color: var(--amber);
+  box-shadow: 0 0 20px rgba(255, 184, 108, 0.42), inset 0 0 16px rgba(255, 184, 108, 0.13);
+}
+
+/* Scope frames (VPC, CI workflow) */
+.tgroup {
+  position: absolute; /* z-index auto: no stacking context, so the label can sit above the wires */
+  border: 1px dashed rgba(87, 199, 255, 0.4);
   border-radius: 8px;
-  background: rgba(var(--accent-rgb), 0.06);
+  background: rgba(87, 199, 255, 0.03);
+  pointer-events: none;
+}
+.tgroup-label {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  z-index: 3;
+  transform: translateY(-50%);
+  padding: 0 6px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--cyan);
+  background: #0a0f16;
+}
+
+/* Nodes */
+.tnode {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 96px;
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  background: #0d131c;
+  box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  text-align: center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tnode:hover {
+  border-color: rgba(var(--accent-rgb), 0.65);
+  box-shadow: 0 0 24px -8px rgba(var(--accent-rgb), 0.55);
+}
+.tnode > i {
+  margin-bottom: 5px;
+  font-size: 24px;
+  line-height: 1;
   color: var(--accent);
 }
-.project-icon svg {
-  width: 22px;
-  height: 22px;
+.tnode .fa-brands.fa-github {
+  color: var(--fg-strong);
 }
-.project-title {
-  font-size: 17px;
+.tnode .fa-shield-halved {
+  color: var(--cyan);
+}
+.tnode-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg-strong);
+  white-space: nowrap;
+}
+.tnode-sub {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--fg-mute);
+  white-space: nowrap;
+}
+.tnode--ghost {
+  border-style: dashed;
+  background: rgba(13, 19, 28, 0.6);
+}
+.tnode--ghost > i {
+  color: var(--fg-dim);
+}
+.tnode--src {
+  border-color: rgba(255, 184, 108, 0.35);
+}
+.tnode--sink {
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+.tnode--live {
+  box-shadow: 0 0 26px -10px rgba(var(--accent-rgb), 0.7);
+}
+.live-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.8);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.6);
+  animation: live-ping 2s ease-out infinite;
+}
+@keyframes live-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.tnode[data-node="client"] { grid-area: client; }
+.tnode[data-node="alb"] { grid-area: alb; }
+.tnode[data-node="ec2"] { grid-area: ec2; }
+.tnode[data-node="boto3"] { grid-area: boto3; }
+.tnode[data-node="git"] { grid-area: git; }
+.tnode[data-node="mvn"] { grid-area: mvn; }
+.tnode[data-node="trivy"] { grid-area: trivy; }
+.tnode[data-node="docker"] { grid-area: docker; }
+.tnode[data-node="ecr"] { grid-area: ecr; }
+.tnode[data-node="pages"] { grid-area: pages; }
+.tnode[data-node="live"] { grid-area: live; }
+.tnode[data-node="hub"] { grid-area: hub; }
+
+/* 1 · Titanfolio: traffic on top, the Boto3 script that provisions it below */
+.topo--titan .topo-grid {
+  grid-template-areas:
+    "client alb ec2"
+    ".      boto3 .";
+  column-gap: clamp(44px, 8cqi, 96px);
+  row-gap: 64px;
+}
+/* 2 · ECR pipeline: one row, CI stages framed as the Actions workflow */
+.topo--ecr .topo-grid {
+  grid-template-areas: "git mvn trivy docker ecr";
+  column-gap: clamp(26px, 4.4cqi, 44px);
+}
+.topo--ecr .tnode[data-node="git"] {
+  margin-right: 14px;
+}
+.topo--ecr .tnode[data-node="ecr"] {
+  margin-left: 14px;
+}
+/* 3 · Portfolio: one push fans out to Pages (live) and Docker Hub */
+.topo--site .topo-grid {
+  grid-template-areas:
+    "git pages  live"
+    "git docker hub";
+  column-gap: clamp(40px, 8cqi, 88px);
+  row-gap: 46px;
+}
+.topo--site .tnode[data-node="git"] {
+  margin-right: 8px;
+}
+
+/* Narrow canvases: re-flow the diagrams so they never need to shrink */
+@container topo (max-width: 680px) {
+  .topo--ecr .topo-grid {
+    grid-template-areas:
+      "git   .     .     "
+      "mvn   trivy docker"
+      ".     .     ecr   ";
+    column-gap: 26px;
+    row-gap: 40px;
+  }
+  .topo--ecr .tnode[data-node="git"],
+  .topo--ecr .tnode[data-node="ecr"] {
+    margin: 0;
+  }
+}
+@container topo (max-width: 460px) {
+  .tnode {
+    min-width: 66px;
+    padding: 9px 8px 8px;
+  }
+  .tnode > i {
+    margin-bottom: 3px;
+    font-size: 20px;
+  }
+  .tnode-label {
+    font-size: 11px;
+  }
+  .tnode-sub {
+    display: none;
+  }
+  .tgroup-label {
+    font-size: 9.5px;
+  }
+  .topo--titan .topo-grid {
+    column-gap: 26px;
+    row-gap: 46px;
+  }
+  .topo--ecr .topo-grid {
+    column-gap: 18px;
+    row-gap: 34px;
+  }
+  .topo--site .topo-grid {
+    grid-template-areas:
+      "git   git"
+      "pages docker"
+      "live  hub";
+    column-gap: 30px;
+    row-gap: 34px;
+  }
+  .topo--site .tnode[data-node="git"] {
+    margin: 0;
+  }
+}
+
+/* Title, one-liner, stack and repo link under the canvas */
+.pexp-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "text link"
+    "tags tags";
+  gap: 12px 24px;
+  align-items: start;
+  padding: 18px 14px 16px;
+}
+.pexp-info-text {
+  grid-area: text;
+  min-width: 0;
+}
+.pexp-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 19px;
   font-weight: 800;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: -0.01em;
   color: var(--fg-strong);
 }
-.project-description {
-  margin-top: 8px;
+.pexp-title-idx {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.pexp-desc {
+  margin-top: 6px;
   font-size: 14.5px;
-  line-height: 1.75;
+  line-height: 1.65;
   color: var(--fg);
 }
-.proj-side-label {
-  margin-bottom: 9px;
-  font-size: 12.5px;
-  color: var(--fg-dim);
+.pexp-info .project-tags {
+  grid-area: tags;
 }
+.pexp-info .project-link {
+  grid-area: link;
+  margin-top: 2px;
+}
+
 .project-tags {
   list-style: none;
   display: flex;
@@ -1777,6 +2306,7 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   font-weight: 700;
   color: var(--accent);
   text-decoration: none;
+  white-space: nowrap;
   transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .project-link svg {
@@ -1788,11 +2318,63 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   border-color: var(--accent);
   box-shadow: 0 0 20px -4px rgba(var(--accent-rgb), 0.45);
 }
-.ls-hint {
-  padding: 13px 24px 2px;
-  font-size: 12.5px;
+
+/* tmux-style status line with the key bindings */
+.pexp-status {
+  gap: 14px;
+}
+.pexp-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  margin-left: -14px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pexp-auto:hover {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+.pexp-auto:focus-visible {
+  outline-offset: -2px;
+}
+.pexp-auto[aria-pressed="false"] {
   color: var(--fg-dim);
-  border-top: 1px solid var(--line);
+}
+/* ⏸ while playing, ▶ while paused — drawn in CSS so no emoji glyph sneaks in */
+.pexp-auto-icon {
+  width: 8px;
+  height: 9px;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+.pexp-auto[aria-pressed="false"] .pexp-auto-icon {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.pexp-hints kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  font-family: var(--font);
+  font-size: 11px;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pexp-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fg);
 }
 
 /* ---------- SKILLS: tree ---------- */
