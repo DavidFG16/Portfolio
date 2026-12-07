@@ -2150,6 +2150,45 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   box-shadow: 0 0 18px -4px rgba(var(--accent-rgb), 0.5);
 }
 
+/* Giant faded name closing the page */
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+.footer-wordmark {
+  position: relative;
+  isolation: isolate;
+  margin-top: 56px;
+  font-size: clamp(2.5rem, 13.2vw, 10.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  word-spacing: -0.3em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+/* Soft blue glow behind the letters */
+.footer-wordmark::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60% -10% -40%;
+  background:
+    radial-gradient(38% 60% at 28% 62%, rgba(var(--accent-rgb), 0.18), transparent 70%),
+    radial-gradient(34% 55% at 70% 58%, rgba(124, 108, 255, 0.12), transparent 70%);
+  filter: blur(24px);
+}
+.footer-wordmark span {
+  display: inline-block;
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, rgba(214, 221, 230, 0.18) 12%, rgba(214, 221, 230, 0.02) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
 /* ---------- Back to top ---------- */
 .back-to-top {

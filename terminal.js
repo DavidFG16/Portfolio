@@ -327,6 +327,18 @@
       });
     }
 
+    // Footer wordmark: the faded name rises into place when the footer comes into view
+    const wordmark = document.querySelector('.footer-wordmark span');
+    if (wordmark) {
+      gsap.from(wordmark, {
+        yPercent: 45,
+        opacity: 0,
+        duration: 1.4,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.footer-wordmark', start: 'top bottom-=40', once: true },
+      });
+    }
+
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
 
