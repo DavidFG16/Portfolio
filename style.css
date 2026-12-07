@@ -892,7 +892,10 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 28%;
+  /* Shift the crop so the body (not the raw image) is centred: the subject sits
+     left of centre in the original photo, so 50% cut the left arm and left a gap
+     on the right. 34% gives both arms an even margin on tall desktop frames. */
+  object-position: 34% 28%;
 }
 .preview-frame::after {
   content: "";
