@@ -387,6 +387,7 @@
             <div class="pexp-pane pexp-pane--repos">
               <span class="panel-title" aria-hidden="true">repos</span>
               <span class="panel-count" aria-hidden="true"><span id="pexp-count">1</span>/3</span>
+              <p class="pexp-pick" aria-hidden="true"><span class="pexp-pick-hash"># </span><span data-i18n="projPickHint">select a repo</span> <span class="pexp-pick-arrow">↓</span></p>
               <div class="pexp-list" role="tablist" aria-orientation="vertical" aria-label="Project repositories" data-i18n-aria-label="projTablistLabel">
                 <button class="pexp-tab" type="button" role="tab" id="ptab-1" aria-selected="true" aria-controls="ppanel-1" tabindex="0" data-path="aws-titanfolio-alb-ec2-boto3">
                   <span class="pexp-tab-caret" aria-hidden="true">&gt;</span>
@@ -395,6 +396,7 @@
                     <span class="pexp-tab-name"><span class="pexp-tab-pfx">aws-</span>titanfolio/</span>
                     <span class="pexp-tab-meta" aria-hidden="true">python · boto3 · alb</span>
                   </span>
+                  <span class="pexp-tab-bar" aria-hidden="true"><span class="pexp-tab-fill"></span></span>
                 </button>
                 <button class="pexp-tab" type="button" role="tab" id="ptab-2" aria-selected="false" aria-controls="ppanel-2" tabindex="-1" data-path="aws-ecr-github-actions-ci-cd">
                   <span class="pexp-tab-caret" aria-hidden="true">&gt;</span>
@@ -403,6 +405,7 @@
                     <span class="pexp-tab-name"><span class="pexp-tab-pfx">aws-</span>ecr-ci-cd/</span>
                     <span class="pexp-tab-meta" aria-hidden="true">java · actions · docker</span>
                   </span>
+                  <span class="pexp-tab-bar" aria-hidden="true"><span class="pexp-tab-fill"></span></span>
                 </button>
                 <button class="pexp-tab" type="button" role="tab" id="ptab-3" aria-selected="false" aria-controls="ppanel-3" tabindex="-1" data-path="Portfolio">
                   <span class="pexp-tab-caret" aria-hidden="true">&gt;</span>
@@ -411,6 +414,7 @@
                     <span class="pexp-tab-name">portfolio/</span>
                     <span class="pexp-tab-meta" aria-hidden="true">html · nginx · pages</span>
                   </span>
+                  <span class="pexp-tab-bar" aria-hidden="true"><span class="pexp-tab-fill"></span></span>
                 </button>
               </div>
             </div>
@@ -427,12 +431,17 @@
 
           <div class="pexp-pane pexp-pane--main">
             <span class="panel-title" aria-hidden="true" data-i18n="projPaneTopo">topology</span>
+            <div class="pexp-nav">
+              <button class="pexp-step-btn" type="button" id="pexp-prev" aria-label="Previous project" data-i18n-aria-label="projPrevAria"><span class="pexp-chip"><span aria-hidden="true">‹</span><span class="pexp-step-txt" data-i18n="projPrev">prev</span></span></button>
+              <span class="pexp-step" aria-hidden="true"><span id="pexp-step-cur">01</span> / 03</span>
+              <button class="pexp-step-btn" type="button" id="pexp-next" aria-label="Next project" data-i18n-aria-label="projNextAria"><span class="pexp-chip"><span class="pexp-step-txt" data-i18n="projNext">next</span><span aria-hidden="true">›</span></span></button>
+            </div>
             <div class="pexp-panels">
 
               <!-- 1 · AWS Titanfolio: client -> ALB -> EC2, everything provisioned by a Boto3 script -->
               <div class="pexp-panel" role="tabpanel" id="ppanel-1" aria-labelledby="ptab-1">
                 <div class="pexp-canvas">
-                  <div class="topo topo--titan" aria-hidden="true" data-edges="client>alb@0, alb>ec2@1, boto3>alb:d@0, boto3>ec2:d:hv@0">
+                  <div class="topo topo--titan" aria-hidden="true" data-edges="client>alb, alb>ec2, boto3>alb:d, boto3>ec2:d:hv" data-walk="boto3>alb boto3>ec2 | client>alb alb>ec2">
                     <div class="topo-grid">
                       <span class="tgroup" data-group="alb ec2"><span class="tgroup-label">default vpc</span></span>
                       <div class="tnode tnode--ghost" data-node="client"><i class="fa-solid fa-user"></i><span class="tnode-label" data-i18n="topoClient">client</span><span class="tnode-sub">http :80</span></div>
@@ -465,7 +474,7 @@
               <!-- 2 · ECR CI/CD: push -> [maven build/test -> trivy -> docker build] -> ECR -->
               <div class="pexp-panel" role="tabpanel" id="ppanel-2" aria-labelledby="ptab-2" hidden>
                 <div class="pexp-canvas">
-                  <div class="topo topo--ecr" aria-hidden="true" data-edges="git>mvn@0, mvn>trivy@1, trivy>docker@2, docker>ecr@3">
+                  <div class="topo topo--ecr" aria-hidden="true" data-edges="git>mvn, mvn>trivy, trivy>docker, docker>ecr" data-walk="git>mvn mvn>trivy trivy>docker docker>ecr">
                     <div class="topo-grid">
                       <span class="tgroup" data-group="mvn trivy docker"><span class="tgroup-label">github actions</span></span>
                       <div class="tnode tnode--src" data-node="git"><i class="devicon-git-plain colored"></i><span class="tnode-label">git push</span><span class="tnode-sub">main</span></div>
@@ -499,7 +508,7 @@
               <!-- 3 · Portfolio: one push, two paths — GitHub Pages (live site) and an Nginx image on Docker Hub -->
               <div class="pexp-panel" role="tabpanel" id="ppanel-3" aria-labelledby="ptab-3" hidden>
                 <div class="pexp-canvas">
-                  <div class="topo topo--site" aria-hidden="true" data-edges="git>pages@0, pages>live@1, git>docker@0, docker>hub@1">
+                  <div class="topo topo--site" aria-hidden="true" data-edges="git>pages, pages>live, git>docker, docker>hub" data-walk="git>pages git>docker pages>live docker>hub">
                     <div class="topo-grid">
                       <span class="tgroup" data-group="docker"><span class="tgroup-label">github actions</span></span>
                       <div class="tnode tnode--src" data-node="git"><i class="devicon-git-plain colored"></i><span class="tnode-label">git push</span><span class="tnode-sub">main</span></div>
@@ -534,11 +543,12 @@
           </div>
         </div>
 
-        <div class="window-status pexp-status" aria-hidden="true">
-          <span class="st-session">[projects]</span>
-          <span class="pexp-hints" data-i18n-html="projKeysHint"><kbd>↑↓</kbd> select · <kbd>1-3</kbd> jump · <kbd>↵</kbd> open repo</span>
+        <div class="window-status pexp-status">
+          <span class="st-session" aria-hidden="true">[projects]</span>
+          <button class="pexp-auto" type="button" id="pexp-auto" aria-pressed="true" aria-label="Autoplay projects" data-i18n-aria-label="projAutoAria"><span class="pexp-auto-icon" aria-hidden="true"></span><span aria-hidden="true">auto</span></button>
+          <span class="pexp-hints" aria-hidden="true" data-i18n-html="projKeysHint"><kbd>↑↓</kbd> select · <kbd>1-3</kbd> jump · <kbd>↵</kbd> open repo</span>
           <span class="st-spacer"></span>
-          <span class="pexp-path" id="pexp-path">~/projects/aws-titanfolio-alb-ec2-boto3</span>
+          <span class="pexp-path" id="pexp-path" aria-hidden="true">~/projects/aws-titanfolio-alb-ec2-boto3</span>
         </div>
       </div>
     </div>

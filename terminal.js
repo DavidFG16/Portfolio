@@ -2,7 +2,7 @@
    TERMINAL EXPERIENCE
    - hero boot sequence (typed commands, skippable)
    - scroll-triggered "$ command" typing + scrambled headings (GSAP)
-   - pipeline run, projects TUI explorer (tabs + live topology)
+   - pipeline run, projects TUI explorer (tabs, packet walk, autoplay)
    - interactive shell (toggle with "/" or Ctrl/Cmd+K)
    Depends on: i18n.js (translations) and script.js (currentLang,
    setLanguage, scrollToTarget, openCV). GSAP is optional: without it
@@ -163,8 +163,11 @@
      Repo list = WAI-ARIA tabs (automatic activation, roving
      tabindex); each tab panel holds a topology whose wires are
      drawn in SVG from the laid-out nodes, so CSS alone decides
-     the (responsive) layout. Packets are SMIL animateMotion and
-     only run for the visible panel while it is on screen.
+     the (responsive) layout. A GSAP "walk" sends a glowing ball
+     node to node (lighting each node it reaches, splitting at
+     forks); it only runs for the visible panel while on screen.
+     Autoplay cycles the repos after ~2 walks; any manual choice
+     hands control to the visitor.
      --------------------------------------------------------- */
   let refreshTimer = null;
   const refreshTriggers = () => {
@@ -174,25 +177,32 @@
   };
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const PKT_DUR = 2.4; // seconds per packet cycle
-  const PKT_STEP = 0.6; // delay between consecutive hops
+  const WALK = {
+    speed: 230, // px per second along a wire
+    minHop: 0.5, // shortest hop, so tiny gaps are still readable
+    dwell: 0.2, // a node stays lit this long before the ball moves on
+    phaseGap: 0.45, // pause between the stories of one diagram
+    startDelay: 0.6, // let the nodes pop in first
+    loopPause: 0.9, // pause after the last node, before looping
+  };
+  const AUTO_MIN_DWELL = 8; // seconds; the walk loops at least twice per repo
+  const AUTO_FALLBACK_DWELL = 9; // when there is no walk (reduced motion)
 
-  // "a>b:d:hv@1" -> { from: 'a', to: 'b', dashed: true, mode: 'hv', step: 1 }
+  // "a>b:d:hv@1" -> { key: 'a>b', from: 'a', to: 'b', dashed: true, mode: 'hv' }
   function parseEdges(spec) {
     return (spec || '')
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
       .map((s) => {
-        const [body, step = '0'] = s.split('@');
-        const [pair, ...flags] = body.split(':');
+        const [pair, ...flags] = s.split('@')[0].split(':');
         const [from, to] = pair.split('>');
         return {
+          key: `${from}>${to}`,
           from,
           to,
           dashed: flags.includes('d'),
           mode: flags.find((f) => f === 'h' || f === 'v' || f === 'hv') || 'auto',
-          step: Number(step) || 0,
         };
       });
   }
@@ -234,9 +244,11 @@
     return [{ x: x1, y: cyA }, { x: mx, y: cyA }, { x: mx, y: cyB }, { x: x2, y: cyB }];
   }
 
+  const dedupe = (pts) => pts.filter((pt, i) => i === 0 || Math.hypot(pt.x - pts[i - 1].x, pt.y - pts[i - 1].y) > 0.5);
+
   // Polyline -> path with rounded corners.
   function roundedPath(pts, r = 9) {
-    const p = pts.filter((pt, i) => i === 0 || Math.hypot(pt.x - pts[i - 1].x, pt.y - pts[i - 1].y) > 0.5);
+    const p = dedupe(pts);
     const f = (n) => Math.round(n * 10) / 10;
     let d = `M${f(p[0].x)},${f(p[0].y)}`;
     for (let i = 1; i < p.length - 1; i += 1) {
@@ -260,9 +272,11 @@
     return el;
   };
 
+  // Lays out frames + wires for one topology and returns the wire geometry.
   function drawTopo(topo, uid) {
     const grid = topo.querySelector('.topo-grid');
-    if (!grid || !grid.offsetWidth) return;
+    const geom = {};
+    if (!grid || !grid.offsetWidth) return geom;
     const box = (el) => ({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
     const nodes = {};
     grid.querySelectorAll('[data-node]').forEach((n) => (nodes[n.dataset.node] = box(n)));
@@ -312,41 +326,105 @@
       const A = nodes[edge.from];
       const B = nodes[edge.to];
       if (!A || !B) return;
-      const d = roundedPath(route(A, B, edge.mode));
+      const pts = dedupe(route(A, B, edge.mode));
       svg.append(
         svgEl('path', {
-          d,
+          d: roundedPath(pts),
           class: edge.dashed ? 'wire wire--d' : 'wire',
           'marker-end': `url(#ah-${uid}-${edge.dashed ? 'd' : 'f'})`,
         })
       );
-      if (!animate) return;
-      const dur = edge.dashed ? PKT_DUR * 1.35 : PKT_DUR;
-      const begin = `${(edge.step * PKT_STEP).toFixed(2)}s`;
-      const pkt = svgEl('g', { class: edge.dashed ? 'pkt pkt--d' : 'pkt', opacity: '0' });
-      pkt.append(svgEl('circle', { class: 'pkt-halo', r: '6' }), svgEl('circle', { class: 'pkt-core', r: '2.4' }));
-      pkt.append(
-        svgEl('animateMotion', {
-          path: d,
-          dur: `${dur}s`,
-          begin,
-          repeatCount: 'indefinite',
-          calcMode: 'spline',
-          keyPoints: '0;1;1',
-          keyTimes: '0;0.62;1',
-          keySplines: '0.45 0 0.3 1;0 0 1 1',
-        }),
-        svgEl('animate', {
-          attributeName: 'opacity',
-          values: '0;1;1;0;0',
-          keyTimes: '0;0.06;0.56;0.62;1',
-          dur: `${dur}s`,
-          begin,
-          repeatCount: 'indefinite',
-        })
-      );
-      svg.append(pkt);
+      let len = 0;
+      for (let i = 1; i < pts.length; i += 1) len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      geom[edge.key] = { ...edge, pts, len };
     });
+    return geom;
+  }
+
+  /* The walk: data-walk lists the hops in story order ("|" starts a new
+     story once the previous one has landed). A hop leaves its source
+     once the ball has reached it, so forks split naturally. Balls move
+     with transforms; node glows are opacity-only overlays. */
+  function buildWalk(topo, geom) {
+    const grid = topo.querySelector('.topo-grid');
+    const phases = (topo.dataset.walk || '')
+      .split('|')
+      .map((s) => s.trim().split(/\s+/).filter((k) => geom[k]))
+      .filter((p) => p.length);
+    if (!grid || !phases.length) return null;
+
+    topo._balls = topo._balls || {};
+    const ballFor = (key, dashed) => {
+      let ball = topo._balls[key];
+      if (!ball) {
+        ball = document.createElement('span');
+        ball.className = dashed ? 'pball pball--d' : 'pball';
+        ball.setAttribute('aria-hidden', 'true');
+        grid.append(ball);
+        topo._balls[key] = ball;
+      }
+      return ball;
+    };
+    const hitOf = (node, dashed) => {
+      const el = grid.querySelector(`[data-node="${node}"]`);
+      return el && el.querySelector(dashed ? '.tnode-hit--d' : '.tnode-hit:not(.tnode-hit--d)');
+    };
+
+    const tl = gsap.timeline({ paused: true, delay: WALK.startDelay, repeat: -1, repeatDelay: WALK.loopPause });
+    const flash = (node, dashed, at, holdUntil, fade) => {
+      const hit = hitOf(node, dashed);
+      if (!hit) return;
+      // keyframes (not fromTo) so nothing glows while the loop waits or rewinds
+      tl.to(hit, {
+        keyframes: [
+          { opacity: 1, duration: 0.12, ease: 'power1.out' },
+          { opacity: 1, duration: Math.max(0.01, holdUntil - at - 0.12) },
+          { opacity: 0, duration: fade, ease: 'power2.out' },
+        ],
+      }, at);
+    };
+
+    let phaseStart = 0;
+    let end = 0;
+    phases.forEach((keys) => {
+      const hops = keys.map((k) => geom[k]);
+      const targets = new Set(hops.map((h) => h.to));
+      const arrive = {};
+      const leave = {};
+      // roots light up as the story starts
+      hops.forEach((h) => {
+        if (!targets.has(h.from) && !(h.from in arrive)) arrive[h.from] = phaseStart;
+      });
+      hops.forEach((h) => {
+        const t0 = (h.from in arrive ? arrive[h.from] : phaseStart) + WALK.dwell;
+        const dur = Math.max(WALK.minHop, h.len / WALK.speed);
+        const ball = ballFor(h.key, h.dashed);
+        tl.set(ball, { x: h.pts[0].x, y: h.pts[0].y }, t0);
+        tl.to(ball, { opacity: 1, duration: 0.08, ease: 'none' }, t0);
+        let at = t0;
+        for (let i = 1; i < h.pts.length; i += 1) {
+          const seg = Math.hypot(h.pts[i].x - h.pts[i - 1].x, h.pts[i].y - h.pts[i - 1].y);
+          const d = (seg / h.len) * dur;
+          tl.to(ball, { x: h.pts[i].x, y: h.pts[i].y, duration: d, ease: 'none' }, at);
+          at += d;
+        }
+        tl.to(ball, { opacity: 0, duration: 0.1, ease: 'none' }, at - 0.04);
+        if (!(h.to in arrive)) arrive[h.to] = at;
+        leave[h.from] = Math.max(leave[h.from] || 0, t0);
+        end = Math.max(end, at);
+      });
+      // each reached node glows until its ball moves on (sinks: a short hold)
+      Object.keys(arrive).forEach((node) => {
+        const out = hops.find((h) => h.from === node);
+        const into = hops.find((h) => h.to === node);
+        const dashed = (out || into).dashed;
+        if (node in leave) flash(node, dashed, arrive[node], leave[node] + 0.12, 0.35);
+        else flash(node, dashed, arrive[node], arrive[node] + 0.35, 0.55);
+      });
+      phaseStart = end + WALK.phaseGap;
+    });
+    tl.to({}, { duration: 0.95 }, end); // let the last glow fade before looping
+    return tl;
   }
 
   let projectsUI = null;
@@ -354,29 +432,116 @@
   function initProjects() {
     const root = document.getElementById('pexp');
     if (!root) return;
+    const body = root.querySelector('.pexp-body');
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
     const topos = panels.map((p) => p && p.querySelector('.topo'));
+    const fills = tabs.map((tab) => tab.querySelector('.pexp-tab-fill'));
     const countEl = document.getElementById('pexp-count');
+    const stepEl = document.getElementById('pexp-step-cur');
     const pathEl = document.getElementById('pexp-path');
+    const prevBtn = document.getElementById('pexp-prev');
+    const nextBtn = document.getElementById('pexp-next');
+    const autoBtn = document.getElementById('pexp-auto');
     let current = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
     let onScreen = false;
     let switchTl = null;
+    let walks = [];
 
-    const svgOf = (i) => topos[i] && topos[i].querySelector('.topo-wires');
-    const syncPlayback = () => {
-      topos.forEach((topo, i) => {
-        const svg = svgOf(i);
-        if (!svg || typeof svg.pauseAnimations !== 'function') return;
-        if (onScreen && i === current) svg.unpauseAnimations();
-        else svg.pauseAnimations();
+    // Glow overlays (one per colour) inside every node.
+    if (animate) {
+      root.querySelectorAll('.tnode').forEach((node) => {
+        ['tnode-hit', 'tnode-hit tnode-hit--d'].forEach((cls) => {
+          const hit = document.createElement('span');
+          hit.className = cls;
+          hit.setAttribute('aria-hidden', 'true');
+          node.append(hit);
+        });
+      });
+    }
+
+    /* ---- walk playback: only the visible panel, only on screen ---- */
+    const syncWalks = () => {
+      walks.forEach((tl, i) => {
+        if (!tl) return;
+        if (onScreen && i === current) {
+          if (tl.paused()) tl.play();
+        } else if (!tl.paused()) {
+          tl.pause();
+        }
       });
     };
+    const restartWalk = (delayed = true) => {
+      walks.forEach((tl, i) => {
+        if (tl && i !== current) tl.pause(0);
+      });
+      const tl = walks[current];
+      if (!tl) return;
+      tl.pause(0);
+      // restart(true) honours the timeline delay so nodes can pop in first
+      if (onScreen) tl.restart(delayed);
+    };
     const drawAll = () => {
-      topos.forEach((topo, i) => topo && drawTopo(topo, i + 1));
-      syncPlayback();
+      walks.forEach((tl) => tl && tl.kill());
+      // a killed walk leaves balls/glows where they were; new walks must start from dark
+      if (animate) gsap.set(root.querySelectorAll('.pball, .tnode-hit'), { opacity: 0 });
+      walks = topos.map((topo, i) => {
+        if (!topo) return null;
+        const geom = drawTopo(topo, i + 1);
+        return animate ? buildWalk(topo, geom) : null;
+      });
+      // geometry changed: restart the visible walk without the intro delay
+      restartWalk(false);
+      syncWalks();
+      auto.dwell = dwellFor(current);
     };
 
+    /* ---- autoplay ---- */
+    const dwellFor = (i) => {
+      const tl = walks[i];
+      if (!tl) return AUTO_FALLBACK_DWELL;
+      const cycle = tl.duration() + WALK.loopPause;
+      const loops = Math.max(2, Math.ceil(AUTO_MIN_DWELL / cycle));
+      return WALK.startDelay + loops * cycle;
+    };
+    const auto = { enabled: !reduced, elapsed: 0, dwell: AUTO_FALLBACK_DWELL, inView: false, hover: false, focus: false, raf: 0, last: 0 };
+    const autoRunning = () => auto.enabled && auto.inView && !document.hidden && !auto.hover && !auto.focus;
+    const paintFill = () => {
+      fills.forEach((fill, i) => {
+        if (fill) fill.style.transform = `scaleX(${i === current && auto.enabled ? Math.min(1, auto.elapsed / auto.dwell) : 0})`;
+      });
+    };
+    const tick = (now) => {
+      auto.raf = 0;
+      if (!autoRunning()) {
+        auto.last = 0;
+        return;
+      }
+      if (auto.last) auto.elapsed += Math.min(0.25, (now - auto.last) / 1000);
+      auto.last = now;
+      if (auto.elapsed >= auto.dwell) {
+        select(current + 1, { by: 'auto' });
+      } else {
+        paintFill();
+      }
+      auto.raf = requestAnimationFrame(tick);
+    };
+    const syncAuto = () => {
+      root.classList.toggle('is-auto', auto.enabled);
+      if (autoBtn) autoBtn.setAttribute('aria-pressed', String(auto.enabled));
+      paintFill();
+      if (autoRunning() && !auto.raf) {
+        auto.last = 0;
+        auto.raf = requestAnimationFrame(tick);
+      }
+    };
+    const stopAuto = () => {
+      if (!auto.enabled) return;
+      auto.enabled = false;
+      syncAuto();
+    };
+
+    /* ---- switching ---- */
     const transitionIn = (panel) => {
       if (!animate || !panel) return;
       if (switchTl) switchTl.kill();
@@ -404,8 +569,10 @@
       }
     };
 
-    const select = (i, { focus = false } = {}) => {
+    // by: 'user' (click/keys/prev/next) stops autoplay; 'auto' keeps it going.
+    function select(i, { focus = false, by = 'user' } = {}) {
       const next = (i + tabs.length) % tabs.length;
+      if (by === 'user') stopAuto();
       if (focus) tabs[next].focus();
       if (next === current) return;
       current = next;
@@ -415,13 +582,16 @@
         tab.tabIndex = on ? 0 : -1;
         if (panels[j]) panels[j].hidden = !on;
       });
+      const n = String(next + 1).padStart(2, '0');
       if (countEl) countEl.textContent = String(next + 1);
+      if (stepEl) stepEl.textContent = n;
       if (pathEl) pathEl.textContent = `~/projects/${tabs[next].dataset.path || ''}`;
-      const svg = svgOf(next);
-      if (svg && typeof svg.setCurrentTime === 'function') svg.setCurrentTime(0);
-      syncPlayback();
+      auto.elapsed = 0;
+      auto.dwell = dwellFor(next);
+      paintFill();
+      restartWalk(true);
       transitionIn(panels[next]);
-    };
+    }
 
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(i));
@@ -445,6 +615,15 @@
         select(target, { focus: true });
       });
     });
+    if (prevBtn) prevBtn.addEventListener('click', () => select(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => select(current + 1));
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        auto.enabled = !auto.enabled;
+        if (auto.enabled && auto.elapsed >= auto.dwell) auto.elapsed = 0;
+        syncAuto();
+      });
+    }
 
     // 1-3 jump straight to a repo — only while focus is inside the explorer,
     // so typing digits in the hero prompt or the CLI drawer is never hijacked.
@@ -458,6 +637,28 @@
         select(n - 1, { focus: true });
       }
     });
+
+    // Autoplay holds while the visitor reads (mouse over the panes) or navigates inside them.
+    if (body) {
+      body.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        auto.hover = true;
+      });
+      body.addEventListener('pointerleave', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        auto.hover = false;
+        syncAuto();
+      });
+      body.addEventListener('focusin', () => {
+        auto.focus = true;
+      });
+      body.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && body.contains(e.relatedTarget)) return;
+        auto.focus = false;
+        syncAuto();
+      });
+    }
+    document.addEventListener('visibilitychange', syncAuto);
 
     drawAll();
     if ('ResizeObserver' in window) {
@@ -474,19 +675,32 @@
     window.addEventListener('load', drawAll, { once: true });
     document.addEventListener('langchange', () => requestAnimationFrame(drawAll));
 
-    // Packets only animate while the explorer is on screen.
     if ('IntersectionObserver' in window) {
+      // Balls run whenever the window is near the viewport…
       new IntersectionObserver(
         (entries) => {
+          const was = onScreen;
           onScreen = entries[0].isIntersecting;
-          syncPlayback();
+          if (onScreen && !was) restartWalk(true);
+          syncWalks();
         },
         { rootMargin: '80px 0px' }
       ).observe(root);
+      // …autoplay only counts while a good part of it is actually visible.
+      new IntersectionObserver(
+        (entries) => {
+          const e = entries[0];
+          auto.inView = e.intersectionRatio >= 0.4 || e.intersectionRect.height >= window.innerHeight * 0.6;
+          syncAuto();
+        },
+        { threshold: [0, 0.2, 0.4, 0.6, 0.8] }
+      ).observe(root);
     } else {
       onScreen = true;
-      syncPlayback();
+      auto.inView = true;
+      syncWalks();
     }
+    syncAuto();
 
     projectsUI = {
       // Called by the section reveal: hide the first diagram so it can pop in.
@@ -499,10 +713,9 @@
       playIntro() {
         const panel = panels[current];
         if (!panel) return;
-        const svg = svgOf(current);
-        if (svg && typeof svg.setCurrentTime === 'function') svg.setCurrentTime(0);
         gsap.fromTo(panel.querySelectorAll('.tnode'), { autoAlpha: 0, y: 12, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.07, clearProps: 'transform' });
         gsap.to(panel.querySelectorAll('.topo-wires, .tgroup'), { autoAlpha: 1, duration: 0.6, delay: 0.25, ease: 'power1.out' });
+        restartWalk(true);
       },
     };
   }

@@ -1676,9 +1676,10 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 16px 6px 8px;
+  padding: 8px 6px 8px;
 }
 .pexp-tab {
+  position: relative;
   display: grid;
   grid-template-columns: 1.4ch 3ch minmax(0, 1fr);
   column-gap: 6px;
@@ -1699,6 +1700,14 @@ html[lang="es"] .lang-opt[data-lang="es"] {
 .pexp-tab:hover {
   background: rgba(var(--accent-rgb), 0.06);
   color: var(--fg);
+}
+.pexp-tab:hover .pexp-tab-caret {
+  opacity: 0.55;
+  transform: none;
+}
+.pexp-tab:hover .pexp-tab-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .pexp-tab:focus-visible {
   outline-offset: -2px;
@@ -1752,6 +1761,47 @@ html[lang="es"] .lang-opt[data-lang="es"] {
 }
 .pexp-tab[aria-selected="true"] .pexp-tab-meta {
   color: var(--fg-dim);
+}
+/* autoplay dwell: fills under the active repo */
+.pexp-tab-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(var(--accent-rgb), 0.18);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.pexp.is-auto .pexp-tab[aria-selected="true"] .pexp-tab-bar {
+  opacity: 1;
+}
+.pexp-tab-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* "# select a repo ↓" */
+.pexp-pick {
+  padding: 16px 16px 0;
+  font-size: 11.5px;
+  color: var(--fg-mute);
+}
+.pexp-pick-arrow {
+  display: inline-block;
+  color: var(--accent);
+  animation: pick-bob 1.6s ease-in-out infinite alternate;
+}
+@keyframes pick-bob {
+  to {
+    transform: translateY(3px);
+  }
 }
 
 /* Legend pane */
@@ -1810,6 +1860,64 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   display: flex;
   flex-direction: column;
 }
+.pexp-nav {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  background: var(--panel); /* cuts the border like the pane title */
+  transform: translateY(-50%);
+}
+.pexp-step-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.pexp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  border-radius: 4px;
+  background: rgba(var(--accent-rgb), 0.06);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pexp-step-btn:hover .pexp-chip {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.14);
+  box-shadow: 0 0 16px -4px rgba(var(--accent-rgb), 0.6);
+}
+.pexp-step-btn:focus-visible {
+  outline: none;
+}
+.pexp-step-btn:focus-visible .pexp-chip {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.pexp-step {
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--fg-mute);
+  white-space: nowrap;
+}
+#pexp-step-cur {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
 .pexp-panels {
   flex: 1;
   display: grid;
@@ -1833,7 +1941,7 @@ html[lang="es"] .lang-opt[data-lang="es"] {
   min-height: 300px;
   display: grid;
   place-items: center;
-  margin: 18px 10px 0;
+  margin: 24px 10px 0;
   padding: 36px 20px 30px;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -1878,17 +1986,40 @@ html[lang="es"] .lang-opt[data-lang="es"] {
 .ah--d {
   fill: rgba(255, 184, 108, 0.85);
 }
-.pkt-core {
-  fill: #cfe6ff;
+
+/* Walk: a glowing ball hops node to node (transform + opacity only) */
+.pball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: #d4ebff;
+  box-shadow: 0 0 4px 1px var(--cyan), 0 0 14px 3px rgba(var(--accent-rgb), 0.75);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
 }
-.pkt-halo {
-  fill: rgba(var(--accent-rgb), 0.35);
+.pball--d {
+  background: #ffe8cc;
+  box-shadow: 0 0 4px 1px var(--amber), 0 0 14px 3px rgba(255, 184, 108, 0.6);
 }
-.pkt--d .pkt-core {
-  fill: #ffe3c2;
+/* a node lights up while the ball is on it */
+.tnode-hit {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.5), inset 0 0 16px rgba(var(--accent-rgb), 0.16);
+  opacity: 0;
+  pointer-events: none;
 }
-.pkt--d .pkt-halo {
-  fill: rgba(255, 184, 108, 0.32);
+.tnode-hit--d {
+  border-color: var(--amber);
+  box-shadow: 0 0 20px rgba(255, 184, 108, 0.42), inset 0 0 16px rgba(255, 184, 108, 0.13);
 }
 
 /* Scope frames (VPC, CI workflow) */
@@ -2191,6 +2322,44 @@ html[lang="es"] .lang-opt[data-lang="es"] {
 /* tmux-style status line with the key bindings */
 .pexp-status {
   gap: 14px;
+}
+.pexp-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  margin-left: -14px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.pexp-auto:hover {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+.pexp-auto:focus-visible {
+  outline-offset: -2px;
+}
+.pexp-auto[aria-pressed="false"] {
+  color: var(--fg-dim);
+}
+/* ⏸ while playing, ▶ while paused — drawn in CSS so no emoji glyph sneaks in */
+.pexp-auto-icon {
+  width: 8px;
+  height: 9px;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+.pexp-auto[aria-pressed="false"] .pexp-auto-icon {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .pexp-hints kbd {
   padding: 0 5px;

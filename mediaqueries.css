@@ -139,6 +139,22 @@
   .pexp-tab-pfx {
     display: none;
   }
+  /* the autoplay bar becomes the active tab's underline */
+  .pexp.is-auto .pexp-tab[aria-selected="true"] {
+    box-shadow: none;
+  }
+  .pexp-tab-bar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+  }
+  .pexp-pick {
+    padding: 14px 14px 0;
+  }
+  .pexp-list {
+    padding-top: 6px;
+  }
 }
 
 /* Phones */
@@ -329,8 +345,21 @@
     gap: 22px;
     padding: 22px 8px 8px;
   }
+  .pexp-pick {
+    padding: 13px 10px 0;
+  }
   .pexp-list {
-    padding: 13px 4px 4px;
+    padding: 4px 4px 4px;
+  }
+  .pexp-nav {
+    right: 6px;
+  }
+  .pexp-step-txt {
+    display: none;
+  }
+  .pexp-chip {
+    padding: 3px 10px;
+    font-size: 13px;
   }
   .pexp-tab {
     grid-template-columns: minmax(0, 1fr);
@@ -353,7 +382,7 @@
   }
   .pexp-canvas {
     min-height: 0;
-    margin: 16px 6px 0;
+    margin: 24px 6px 0;
     padding: 30px 10px 24px;
   }
   .pexp-info {

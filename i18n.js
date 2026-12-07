@@ -91,6 +91,12 @@ const translations = {
     topoClient: 'client',
     topoScan: 'security scan',
     topoLive: 'live',
+    projPickHint: 'select a repo',
+    projPrev: 'prev',
+    projNext: 'next',
+    projPrevAria: 'Previous project',
+    projNextAria: 'Next project',
+    projAutoAria: 'Autoplay projects',
 
     // Skills
     skillsLabel: 'Tech Stack',
@@ -275,6 +281,12 @@ const translations = {
     topoClient: 'cliente',
     topoScan: 'escaneo de seguridad',
     topoLive: 'en vivo',
+    projPickHint: 'elige un repo',
+    projPrev: 'anterior',
+    projNext: 'siguiente',
+    projPrevAria: 'Proyecto anterior',
+    projNextAria: 'Proyecto siguiente',
+    projAutoAria: 'Autoavance de proyectos',
 
     // Skills
     skillsLabel: 'Stack Tecnológico',
