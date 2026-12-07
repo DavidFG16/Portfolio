@@ -19,6 +19,7 @@ This isn't just a static website. It's a fully containerized application with an
 | Layer        | Technology          |
 |--------------|---------------------|
 | Frontend     | HTML · CSS · JavaScript |
+| Animations   | GSAP (ScrollTrigger) · Lenis |
 | Web Server   | Nginx (Alpine)      |
 | Container    | Docker              |
 | CI/CD        | GitHub Actions      |
@@ -33,7 +34,8 @@ Portfolio/
 ├── index.html                # Main page
 ├── style.css                 # Core styles
 ├── mediaqueries.css          # Responsive breakpoints
-├── script.js                 # Interactions & animations
+├── script.js                 # Core: smooth scroll, nav, i18n, contact form
+├── terminal.js               # Terminal UI: boot sequence, interactive shell, reveals
 ├── i18n.js                   # EN/ES language support
 ├── assets/                   # Images, PDFs, favicon
 ├── Dockerfile                # Container definition (nginx:alpine)
@@ -142,6 +144,64 @@ The live site is served at **[davidgamboadevops.com](https://davidgamboadevops.c
 | `CNAME` | `www` | `davidfg16.github.io`                                              |
 
 For self-hosted deployments (Docker image), the Nginx configuration uses `server_name _`, so it accepts requests on any domain out of the box. Just point a DNS **A record** to your server's public IP.
+
+---
+
+## 🎨 Design Proposals
+
+The live site uses the **terminal / TUI** design. Two alternative designs are kept as open **draft pull requests** so they can be previewed at any time. They are archived ideas, not meant to be merged. They were branched from an older `main`, so GitHub shows conflicts on them; that's expected.
+
+| Design | Where | Highlights |
+|--------|-------|------------|
+| **Terminal / TUI** (live) | `main` | Shell-style hero with boot sequence, command-styled sections, interactive shell (`/` or `Ctrl+K`) |
+| **DevOps Infinity Loop** | branch `dfg/design-infinity` (draft PR) | Scroll-driven ∞ loop with the 8 DevOps stages; cards and skills travel around the loop |
+| **Bento + Aurora** | branch `dfg/design-bento` (draft PR) | Bento grid, animated aurora background, pinned horizontal project gallery |
+| **Original** | commit `4881e7c` | The design before the redesign |
+
+### Preview a design locally
+
+Any static server works, since the site needs no build step.
+
+**Option A: GitHub CLI**
+
+```bash
+gh pr checkout dfg/design-infinity   # or: dfg/design-bento
+python3 -m http.server 8080          # open http://localhost:8080
+git switch main                      # back to the live design
+```
+
+**Option B: plain git**
+
+```bash
+git fetch origin
+git switch dfg/design-bento          # creates a local tracking branch the first time
+python3 -m http.server 8080
+git switch main
+```
+
+**Option C: side by side with worktrees (no switching)**
+
+```bash
+git fetch origin
+git worktree add ../portfolio-infinity dfg/design-infinity
+git worktree add ../portfolio-bento dfg/design-bento
+python3 -m http.server 8081 -d ../portfolio-infinity   # http://localhost:8081
+python3 -m http.server 8082 -d ../portfolio-bento      # http://localhost:8082 (in another terminal)
+```
+
+Remove them later with `git worktree remove ../portfolio-infinity` (same for bento).
+
+**Option D: Docker**
+
+```bash
+git switch dfg/design-infinity
+docker build -t portfolio-devops:infinity .
+docker run --rm -p 8080:80 portfolio-devops:infinity
+```
+
+To see the **original** design: `git switch --detach 4881e7c`, then `git switch main` to come back.
+
+> Tip: hard-refresh the browser (`Cmd+Shift+R` / `Ctrl+Shift+R`) after switching, so cached CSS/JS from another design isn't reused.
 
 ---
 
