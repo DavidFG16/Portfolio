@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,400&display=swap" />
-  <link rel="stylesheet" href="style.css?v=11" />
-  <link rel="stylesheet" href="mediaqueries.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="mediaqueries.css?v=12" />
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" />
@@ -42,9 +42,10 @@
       <ul class="nav-links" id="nav-links-desktop">
         <li><a href="#about"><span class="nav-idx" aria-hidden="true">1:</span><span data-i18n="navAbout">About</span></a></li>
         <li><a href="#experience"><span class="nav-idx" aria-hidden="true">2:</span><span data-i18n="navExperience">Experience</span></a></li>
-        <li><a href="#projects"><span class="nav-idx" aria-hidden="true">3:</span><span data-i18n="navProjects">Projects</span></a></li>
-        <li><a href="#skills"><span class="nav-idx" aria-hidden="true">4:</span><span data-i18n="navSkills">Skills</span></a></li>
-        <li><a href="#contact"><span class="nav-idx" aria-hidden="true">5:</span><span data-i18n="navContact">Contact</span></a></li>
+        <li><a href="#certifications"><span class="nav-idx" aria-hidden="true">3:</span><span data-i18n="navCerts">Certs</span></a></li>
+        <li><a href="#projects"><span class="nav-idx" aria-hidden="true">4:</span><span data-i18n="navProjects">Projects</span></a></li>
+        <li><a href="#skills"><span class="nav-idx" aria-hidden="true">5:</span><span data-i18n="navSkills">Skills</span></a></li>
+        <li><a href="#contact"><span class="nav-idx" aria-hidden="true">6:</span><span data-i18n="navContact">Contact</span></a></li>
       </ul>
       <div class="nav-right">
         <button class="term-btn" id="term-toggle" type="button" aria-controls="cli" aria-expanded="false" aria-label="Open interactive terminal" data-i18n-aria-label="navTerminal">
@@ -68,9 +69,10 @@
     <p class="sh-prompt" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="sh-cmd">ls ~/</span></p>
     <a href="#about"><span class="nav-idx" aria-hidden="true">01</span><span data-i18n="navAbout">About</span></a>
     <a href="#experience"><span class="nav-idx" aria-hidden="true">02</span><span data-i18n="navExperience">Experience</span></a>
-    <a href="#projects"><span class="nav-idx" aria-hidden="true">03</span><span data-i18n="navProjects">Projects</span></a>
-    <a href="#skills"><span class="nav-idx" aria-hidden="true">04</span><span data-i18n="navSkills">Skills</span></a>
-    <a href="#contact"><span class="nav-idx" aria-hidden="true">05</span><span data-i18n="navContact">Contact</span></a>
+    <a href="#certifications"><span class="nav-idx" aria-hidden="true">03</span><span data-i18n="navCertsFull">Certifications</span></a>
+    <a href="#projects"><span class="nav-idx" aria-hidden="true">04</span><span data-i18n="navProjects">Projects</span></a>
+    <a href="#skills"><span class="nav-idx" aria-hidden="true">05</span><span data-i18n="navSkills">Skills</span></a>
+    <a href="#contact"><span class="nav-idx" aria-hidden="true">06</span><span data-i18n="navContact">Contact</span></a>
     <div class="mobile-menu-socials">
       <a href="https://github.com/DavidFG16" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -314,6 +316,52 @@
           </article>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ==================== CERTIFICATIONS (openssl x509) ==================== -->
+  <section id="certifications" class="section" aria-labelledby="certs-title" data-section>
+    <div class="container">
+      <header class="section-head">
+        <p class="cmd" aria-hidden="true"><span class="ps1">david@devops</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span> <span class="cmd-text" data-cmd="openssl x509 -text -in certs/*.pem">openssl x509 -text -in certs/*.pem</span></p>
+        <span class="section-label" data-i18n="certsLabel">Verified credentials</span>
+        <h2 class="section-title" id="certs-title" data-i18n="certsTitle">Certifications</h2>
+        <p class="section-subtitle" data-i18n="certsSubtitle">Industry certifications, each one verifiable on Credly</p>
+      </header>
+
+      <!-- One <article> per certification; the grid stretches a single card and splits when there are more -->
+      <div class="certs-grid">
+        <article class="panel cert-card" data-reveal data-expires="2029-09-02">
+          <span class="panel-title" aria-hidden="true">aws-ai-practitioner.pem</span>
+          <div class="cert-badge" aria-hidden="true">
+            <img src="./assets/badge-aws-ai-practitioner.png" alt="" width="600" height="600" loading="lazy" decoding="async" />
+            <span class="cert-badge-shine"></span>
+          </div>
+          <div class="cert-body">
+            <p class="cert-status"><span class="dot" aria-hidden="true"></span><span class="cert-status-text" data-i18n="certStatusValid">valid</span></p>
+            <h3 class="cert-name">AWS Certified AI Practitioner</h3>
+            <p class="cert-issuer">Amazon Web Services <span class="cert-sep" aria-hidden="true">·</span> <span data-i18n="certAiLevel">Foundational</span></p>
+            <p class="cert-desc" data-i18n="certAiDesc">Validates knowledge of AI, ML and generative AI concepts, and how to use them responsibly on AWS.</p>
+            <dl class="cert-x509">
+              <div><dt data-i18n="certIssuedKey">issued</dt><dd data-i18n="certAiIssued">Sep 2, 2026</dd></div>
+              <div><dt data-i18n="certExpiresKey">expires</dt><dd data-i18n="certAiExpires">Sep 2, 2029</dd></div>
+              <div><dt data-i18n="certIdKey">validation</dt><dd><code title="79c5e8c4036a4e8b843a769fcb8146fc">79c5e8c4…146fc</code></dd></div>
+            </dl>
+            <div class="cert-actions">
+              <a href="./assets/AWS-Certified-AI-Practitioner.pdf" target="_blank" rel="noopener noreferrer" class="cert-btn" data-i18n-aria-label="certAiPdfAria" aria-label="Certificate: AWS Certified AI Practitioner (PDF, opens in a new tab)">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span data-i18n="certPdfBtn">Certificate</span>
+                <span class="cert-ext" aria-hidden="true">.pdf ↗</span>
+              </a>
+              <a href="https://www.credly.com/badges/35f43db8-7530-4f4a-8cb3-85e5db9e916e" target="_blank" rel="noopener noreferrer" class="cert-btn cert-btn-verify" data-i18n-aria-label="certAiVerifyAria" aria-label="Verify AWS Certified AI Practitioner on Credly (opens in a new tab)">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span data-i18n="certVerifyBtn">Verify</span>
+                <span class="cert-ext" aria-hidden="true">credly ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -716,14 +764,14 @@
     </div>
   </div>
 
-  <script src="i18n.js?v=11"></script>
+  <script src="i18n.js?v=12"></script>
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/TextPlugin.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
-  <script src="script.js?v=11"></script>
-  <script src="terminal.js?v=11"></script>
+  <script src="script.js?v=12"></script>
+  <script src="terminal.js?v=12"></script>
 </body>
 </html>

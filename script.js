@@ -401,6 +401,21 @@ function initActiveNav() {
 }
 
 /* ===========================
+   CERTIFICATION STATUS (valid / expired from data-expires)
+   Runs before initI18n so the right translation key is applied.
+   =========================== */
+function initCertStatus() {
+  const today = new Date();
+  document.querySelectorAll('.cert-card[data-expires]').forEach((card) => {
+    const expires = new Date(`${card.dataset.expires}T23:59:59`);
+    if (Number.isNaN(expires.getTime()) || expires >= today) return;
+    card.classList.add('is-expired');
+    const label = card.querySelector('.cert-status-text');
+    if (label) label.setAttribute('data-i18n', 'certStatusExpired');
+  });
+}
+
+/* ===========================
    PAUSE CSS LOOPS WHEN THE TAB IS HIDDEN
    =========================== */
 function initVisibility() {
@@ -421,5 +436,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initDownloadCV();
   initVisibility();
+  initCertStatus();
   initI18n();
 });

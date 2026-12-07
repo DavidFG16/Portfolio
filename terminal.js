@@ -350,6 +350,7 @@
   const SECTIONS = {
     about: { id: 'about', key: 'navAbout' },
     experience: { id: 'experience', key: 'navExperience' },
+    certs: { id: 'certifications', key: 'navCertsFull' },
     projects: { id: 'projects', key: 'navProjects' },
     skills: { id: 'skills', key: 'navSkills' },
     pipeline: { id: 'behind-the-scenes', key: 'btsTitle' },
@@ -358,6 +359,9 @@
   const ALIASES = {
     bts: 'pipeline',
     'behind-the-scenes': 'pipeline',
+    certifications: 'certs',
+    certificaciones: 'certs',
+    badges: 'certs',
     home: 'top',
     hero: 'top',
     '~': 'top',
