@@ -12,6 +12,14 @@
   }
 }
 
+/* 6 nav windows (incl. certs) must still fit just above the 960px hamburger breakpoint */
+@media (max-width: 1080px) {
+  .nav-links a {
+    padding: 5px 6px;
+    font-size: 13px;
+  }
+}
+
 /* Short desktop viewports (e.g. 1280x720): compact the hero window */
 @media (min-width: 961px) and (max-height: 820px) {
   #hero {
@@ -257,6 +265,21 @@
   }
   .neofetch {
     padding: 26px 16px 20px;
+  }
+
+  /* Certifications: badge on top, details below */
+  .cert-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 30px 18px 22px;
+  }
+  .cert-badge {
+    width: 150px;
+    justify-self: center;
+  }
+  .cert-x509 {
+    flex-direction: column;
+    gap: 4px;
   }
 
   /* Experience */

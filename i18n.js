@@ -6,6 +6,8 @@ const translations = {
     // Nav
     navAbout: 'About',
     navExperience: 'Experience',
+    navCerts: 'Certs',
+    navCertsFull: 'Certifications',
     navProjects: 'Projects',
     navSkills: 'Skills',
     navContact: 'Contact',
@@ -45,6 +47,24 @@ const translations = {
     expGlobantDesc: 'Started working in real cloud environments and participating in production-level infrastructure and deployment workflows. Gaining practical experience with DevOps practices, infrastructure automation, and CI/CD pipelines while contributing to improving deployment processes and operational efficiency in a professional enterprise setting.',
     expCertBtn: 'Certificate',
     expCurrentTag: 'Current',
+
+    // Certifications
+    certsLabel: 'Verified credentials',
+    certsTitle: 'Certifications',
+    certsSubtitle: 'Industry certifications, each one verifiable on Credly',
+    certStatusValid: 'valid',
+    certStatusExpired: 'expired',
+    certIssuedKey: 'issued',
+    certExpiresKey: 'expires',
+    certIdKey: 'validation',
+    certPdfBtn: 'Certificate',
+    certVerifyBtn: 'Verify',
+    certAiLevel: 'Foundational',
+    certAiDesc: 'Validates knowledge of AI, ML and generative AI concepts, and how to use them responsibly on AWS.',
+    certAiIssued: 'Sep 2, 2026',
+    certAiExpires: 'Sep 2, 2029',
+    certAiPdfAria: 'Certificate: AWS Certified AI Practitioner (PDF, opens in a new tab)',
+    certAiVerifyAria: 'Verify AWS Certified AI Practitioner on Credly (opens in a new tab)',
 
     // Projects
     projLabel: 'Featured Work',
@@ -155,6 +175,8 @@ const translations = {
     // Nav
     navAbout: 'Sobre mí',
     navExperience: 'Experiencia',
+    navCerts: 'Certs',
+    navCertsFull: 'Certificaciones',
     navProjects: 'Proyectos',
     navSkills: 'Habilidades',
     navContact: 'Contacto',
@@ -194,6 +216,24 @@ const translations = {
     expGlobantDesc: 'Comencé a trabajar en entornos reales de la nube y a participar en flujos de trabajo de infraestructura y despliegue a nivel de producción. Obteniendo experiencia práctica con prácticas DevOps, automatización de infraestructura y pipelines CI/CD mientras contribuyo a mejorar los procesos de despliegue y la eficiencia operativa en un entorno empresarial profesional.',
     expCertBtn: 'Certificado',
     expCurrentTag: 'Actual',
+
+    // Certificaciones
+    certsLabel: 'Credenciales verificadas',
+    certsTitle: 'Certificaciones',
+    certsSubtitle: 'Certificaciones de la industria, cada una verificable en Credly',
+    certStatusValid: 'vigente',
+    certStatusExpired: 'vencida',
+    certIssuedKey: 'emitida',
+    certExpiresKey: 'vence',
+    certIdKey: 'validación',
+    certPdfBtn: 'Certificado',
+    certVerifyBtn: 'Verificar',
+    certAiLevel: 'Foundational',
+    certAiDesc: 'Valida conocimientos de IA, ML e IA generativa, y cómo usarlos de forma responsable en AWS.',
+    certAiIssued: '2 sep 2026',
+    certAiExpires: '2 sep 2029',
+    certAiPdfAria: 'Certificado: AWS Certified AI Practitioner (PDF, se abre en una pestaña nueva)',
+    certAiVerifyAria: 'Verificar AWS Certified AI Practitioner en Credly (se abre en una pestaña nueva)',
 
     // Projects
     projLabel: 'Trabajo Destacado',
