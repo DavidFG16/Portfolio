@@ -76,6 +76,10 @@ const translations = {
     proj3Desc: 'This is my personal portfolio built without frontend frameworks, focused on performance, clean design, and real-world DevOps practices. The project is containerized using Docker and automated with CI/CD pipelines, demonstrating how a simple static site can be transformed into a deployable system.',
     projGithub: 'View on GitHub',
     projCode: 'View on GitHub',
+    // Short one-liners for the visual project layouts
+    proj1Short: 'A Boto3 script that provisions EC2 instances behind an Application Load Balancer.',
+    proj2Short: 'Every push builds a Docker image and ships it to Amazon ECR.',
+    proj3Short: 'This site: no frameworks, containerized with Docker + Nginx, shipped by CI/CD.',
 
     // Skills
     skillsLabel: 'Tech Stack',
@@ -245,6 +249,10 @@ const translations = {
     proj3Desc: 'Este es mi portafolio personal construido sin frameworks frontend, enfocado en rendimiento, diseño limpio y prácticas reales de DevOps. El proyecto está contenerizado usando Docker y automatizado con pipelines de CI/CD, demostrando cómo un sitio estático simple puede transformarse en un sistema desplegable.',
     projGithub: 'Ver en GitHub',
     projCode: 'Ver en GitHub',
+    // Descripciones cortas para los layouts visuales de proyectos
+    proj1Short: 'Script en Boto3 que levanta instancias EC2 detrás de un Application Load Balancer.',
+    proj2Short: 'Cada push construye una imagen Docker y la publica en Amazon ECR.',
+    proj3Short: 'Este sitio: sin frameworks, en contenedor Docker + Nginx y desplegado con CI/CD.',
 
     // Skills
     skillsLabel: 'Stack Tecnológico',
