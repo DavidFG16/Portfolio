@@ -2,7 +2,7 @@
    TERMINAL EXPERIENCE
    - hero boot sequence (typed commands, skippable)
    - scroll-triggered "$ command" typing + scrambled headings (GSAP)
-   - pipeline run, projects accordion
+   - pipeline run, projects TUI explorer (tabs + live topology)
    - interactive shell (toggle with "/" or Ctrl/Cmd+K)
    Depends on: i18n.js (translations) and script.js (currentLang,
    setLanguage, scrollToTarget, openCV). GSAP is optional: without it
@@ -159,7 +159,12 @@
   }
 
   /* ---------------------------------------------------------
-     PROJECTS: ls -la rows toggle their card
+     PROJECTS: TUI explorer
+     Repo list = WAI-ARIA tabs (automatic activation, roving
+     tabindex); each tab panel holds a topology whose wires are
+     drawn in SVG from the laid-out nodes, so CSS alone decides
+     the (responsive) layout. Packets are SMIL animateMotion and
+     only run for the visible panel while it is on screen.
      --------------------------------------------------------- */
   let refreshTimer = null;
   const refreshTriggers = () => {
@@ -168,18 +173,338 @@
     refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 450);
   };
 
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const PKT_DUR = 2.4; // seconds per packet cycle
+  const PKT_STEP = 0.6; // delay between consecutive hops
+
+  // "a>b:d:hv@1" -> { from: 'a', to: 'b', dashed: true, mode: 'hv', step: 1 }
+  function parseEdges(spec) {
+    return (spec || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((s) => {
+        const [body, step = '0'] = s.split('@');
+        const [pair, ...flags] = body.split(':');
+        const [from, to] = pair.split('>');
+        return {
+          from,
+          to,
+          dashed: flags.includes('d'),
+          mode: flags.find((f) => f === 'h' || f === 'v' || f === 'hv') || 'auto',
+          step: Number(step) || 0,
+        };
+      });
+  }
+
+  // Orthogonal route between two boxes (offset* coords, unaffected by GSAP transforms).
+  function route(A, B, mode) {
+    const cxA = A.x + A.w / 2;
+    const cyA = A.y + A.h / 2;
+    const cxB = B.x + B.w / 2;
+    const cyB = B.y + B.h / 2;
+    let m = mode;
+    if (m === 'auto') {
+      // Leave through the side that faces the target; diagonal pairs follow the larger gap.
+      const gapX = Math.max(B.x - (A.x + A.w), A.x - (B.x + B.w));
+      const gapY = Math.max(B.y - (A.y + A.h), A.y - (B.y + B.h));
+      if (gapY > -2 && gapX <= -2) m = 'v';
+      else if (gapX > -2 && gapY <= -2) m = 'h';
+      else m = gapY > gapX ? 'v' : 'h';
+    }
+
+    if (m === 'v') {
+      const down = cyB > cyA;
+      const y1 = down ? A.y + A.h : A.y;
+      const y2 = down ? B.y : B.y + B.h;
+      if (Math.abs(cxA - cxB) < 2) return [{ x: cxB, y: y1 }, { x: cxB, y: y2 }];
+      // turn close to the source so forks share their first segment
+      const my = y1 + (down ? 1 : -1) * Math.min(20, Math.abs(y2 - y1) / 2);
+      return [{ x: cxA, y: y1 }, { x: cxA, y: my }, { x: cxB, y: my }, { x: cxB, y: y2 }];
+    }
+    const right = cxB > cxA;
+    const x1 = right ? A.x + A.w : A.x;
+    if (m === 'hv') {
+      const y2 = cyB > cyA ? B.y : B.y + B.h;
+      return [{ x: x1, y: cyA }, { x: cxB, y: cyA }, { x: cxB, y: y2 }];
+    }
+    const x2 = right ? B.x : B.x + B.w;
+    if (Math.abs(cyA - cyB) < 2) return [{ x: x1, y: cyB }, { x: x2, y: cyB }];
+    const mx = x1 + (right ? 1 : -1) * Math.min(24, Math.abs(x2 - x1) / 2);
+    return [{ x: x1, y: cyA }, { x: mx, y: cyA }, { x: mx, y: cyB }, { x: x2, y: cyB }];
+  }
+
+  // Polyline -> path with rounded corners.
+  function roundedPath(pts, r = 9) {
+    const p = pts.filter((pt, i) => i === 0 || Math.hypot(pt.x - pts[i - 1].x, pt.y - pts[i - 1].y) > 0.5);
+    const f = (n) => Math.round(n * 10) / 10;
+    let d = `M${f(p[0].x)},${f(p[0].y)}`;
+    for (let i = 1; i < p.length - 1; i += 1) {
+      const a = p[i - 1];
+      const b = p[i];
+      const c = p[i + 1];
+      const d1 = Math.hypot(b.x - a.x, b.y - a.y);
+      const d2 = Math.hypot(c.x - b.x, c.y - b.y);
+      const rr = Math.min(r, d1 / 2, d2 / 2);
+      const s = { x: b.x + ((a.x - b.x) / d1) * rr, y: b.y + ((a.y - b.y) / d1) * rr };
+      const e = { x: b.x + ((c.x - b.x) / d2) * rr, y: b.y + ((c.y - b.y) / d2) * rr };
+      d += ` L${f(s.x)},${f(s.y)} Q${f(b.x)},${f(b.y)} ${f(e.x)},${f(e.y)}`;
+    }
+    const last = p[p.length - 1];
+    return `${d} L${f(last.x)},${f(last.y)}`;
+  }
+
+  const svgEl = (tag, attrs) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  };
+
+  function drawTopo(topo, uid) {
+    const grid = topo.querySelector('.topo-grid');
+    if (!grid || !grid.offsetWidth) return;
+    const box = (el) => ({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    const nodes = {};
+    grid.querySelectorAll('[data-node]').forEach((n) => (nodes[n.dataset.node] = box(n)));
+
+    // Scope frames wrap their member nodes.
+    grid.querySelectorAll('[data-group]').forEach((g) => {
+      const members = g.dataset.group.split(/\s+/).map((k) => nodes[k]).filter(Boolean);
+      if (!members.length) return;
+      const PAD_X = 12;
+      const x0 = Math.min(...members.map((b) => b.x)) - PAD_X;
+      const y0 = Math.min(...members.map((b) => b.y)) - 16;
+      const x1 = Math.max(...members.map((b) => b.x + b.w)) + PAD_X;
+      const y1 = Math.max(...members.map((b) => b.y + b.h)) + 12;
+      Object.assign(g.style, { left: `${x0}px`, top: `${y0}px`, width: `${x1 - x0}px`, height: `${y1 - y0}px` });
+    });
+
+    let svg = grid.querySelector('.topo-wires');
+    if (!svg) {
+      svg = svgEl('svg', { class: 'topo-wires', 'aria-hidden': 'true', focusable: 'false' });
+      grid.prepend(svg);
+    }
+    const W = grid.offsetWidth;
+    const H = grid.offsetHeight;
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.textContent = '';
+
+    const defs = svgEl('defs', {});
+    [['f', 'ah'], ['d', 'ah ah--d']].forEach(([k, cls]) => {
+      const marker = svgEl('marker', {
+        id: `ah-${uid}-${k}`,
+        viewBox: '0 0 8 8',
+        refX: '7.5',
+        refY: '4',
+        markerWidth: '7',
+        markerHeight: '7',
+        markerUnits: 'userSpaceOnUse',
+        orient: 'auto',
+      });
+      marker.append(svgEl('path', { d: 'M0,0.6 L8,4 L0,7.4 z', class: cls }));
+      defs.append(marker);
+    });
+    svg.append(defs);
+
+    parseEdges(topo.dataset.edges).forEach((edge) => {
+      const A = nodes[edge.from];
+      const B = nodes[edge.to];
+      if (!A || !B) return;
+      const d = roundedPath(route(A, B, edge.mode));
+      svg.append(
+        svgEl('path', {
+          d,
+          class: edge.dashed ? 'wire wire--d' : 'wire',
+          'marker-end': `url(#ah-${uid}-${edge.dashed ? 'd' : 'f'})`,
+        })
+      );
+      if (!animate) return;
+      const dur = edge.dashed ? PKT_DUR * 1.35 : PKT_DUR;
+      const begin = `${(edge.step * PKT_STEP).toFixed(2)}s`;
+      const pkt = svgEl('g', { class: edge.dashed ? 'pkt pkt--d' : 'pkt', opacity: '0' });
+      pkt.append(svgEl('circle', { class: 'pkt-halo', r: '6' }), svgEl('circle', { class: 'pkt-core', r: '2.4' }));
+      pkt.append(
+        svgEl('animateMotion', {
+          path: d,
+          dur: `${dur}s`,
+          begin,
+          repeatCount: 'indefinite',
+          calcMode: 'spline',
+          keyPoints: '0;1;1',
+          keyTimes: '0;0.62;1',
+          keySplines: '0.45 0 0.3 1;0 0 1 1',
+        }),
+        svgEl('animate', {
+          attributeName: 'opacity',
+          values: '0;1;1;0;0',
+          keyTimes: '0;0.06;0.56;0.62;1',
+          dur: `${dur}s`,
+          begin,
+          repeatCount: 'indefinite',
+        })
+      );
+      svg.append(pkt);
+    });
+  }
+
+  let projectsUI = null;
+
   function initProjects() {
-    document.querySelectorAll('.proj-toggle').forEach((btn) => {
-      const body = document.getElementById(btn.getAttribute('aria-controls'));
-      if (!body) return;
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open));
-        body.classList.toggle('is-open', open);
-        body.inert = !open;
-        refreshTriggers();
+    const root = document.getElementById('pexp');
+    if (!root) return;
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+    const topos = panels.map((p) => p && p.querySelector('.topo'));
+    const countEl = document.getElementById('pexp-count');
+    const pathEl = document.getElementById('pexp-path');
+    let current = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+    let onScreen = false;
+    let switchTl = null;
+
+    const svgOf = (i) => topos[i] && topos[i].querySelector('.topo-wires');
+    const syncPlayback = () => {
+      topos.forEach((topo, i) => {
+        const svg = svgOf(i);
+        if (!svg || typeof svg.pauseAnimations !== 'function') return;
+        if (onScreen && i === current) svg.unpauseAnimations();
+        else svg.pauseAnimations();
+      });
+    };
+    const drawAll = () => {
+      topos.forEach((topo, i) => topo && drawTopo(topo, i + 1));
+      syncPlayback();
+    };
+
+    const transitionIn = (panel) => {
+      if (!animate || !panel) return;
+      if (switchTl) switchTl.kill();
+      const nodes = panel.querySelectorAll('.tnode');
+      const scenery = panel.querySelectorAll('.topo-wires, .tgroup');
+      const info = panel.querySelectorAll('.pexp-desc, .project-tags, .project-link');
+      const title = panel.querySelector('.pexp-title-text');
+      switchTl = gsap.timeline();
+      switchTl
+        .fromTo(nodes, { autoAlpha: 0, y: 10, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.6)', stagger: 0.05, clearProps: 'transform' })
+        .fromTo(scenery, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: 'power1.out' }, 0.18)
+        .fromTo(info, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.05, ease: 'power2.out', clearProps: 'transform' }, 0.05);
+      if (title && window.ScrambleTextPlugin) {
+        const prev = scrambles.get(title);
+        if (prev) prev.kill();
+        const key = title.getAttribute('data-i18n');
+        const finalText = key ? t(key) : title.textContent;
+        const tween = gsap.to(title, {
+          duration: 0.55,
+          ease: 'none',
+          scrambleText: { text: finalText, chars: '01<>/\\_-=+*#', speed: 0.8, revealDelay: 0.05 },
+          onComplete: () => scrambles.delete(title),
+        });
+        scrambles.set(title, tween);
+      }
+    };
+
+    const select = (i, { focus = false } = {}) => {
+      const next = (i + tabs.length) % tabs.length;
+      if (focus) tabs[next].focus();
+      if (next === current) return;
+      current = next;
+      tabs.forEach((tab, j) => {
+        const on = j === next;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (panels[j]) panels[j].hidden = !on;
+      });
+      if (countEl) countEl.textContent = String(next + 1);
+      if (pathEl) pathEl.textContent = `~/projects/${tabs[next].dataset.path || ''}`;
+      const svg = svgOf(next);
+      if (svg && typeof svg.setCurrentTime === 'function') svg.setCurrentTime(0);
+      syncPlayback();
+      transitionIn(panels[next]);
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        let target = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') target = i + 1;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') target = i - 1;
+        else if (e.key === 'Home') target = 0;
+        else if (e.key === 'End') target = tabs.length - 1;
+        else if (e.key === 'Enter' && !e.repeat) {
+          // lazygit-style: Enter on the selected repo opens it
+          const link = panels[i] && panels[i].querySelector('.project-link');
+          if (link) {
+            e.preventDefault();
+            link.click();
+          }
+          return;
+        }
+        if (target === null) return;
+        e.preventDefault();
+        select(target, { focus: true });
       });
     });
+
+    // 1-3 jump straight to a repo — only while focus is inside the explorer,
+    // so typing digits in the hero prompt or the CLI drawer is never hijacked.
+    root.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+      const n = Number(e.key);
+      if (Number.isInteger(n) && n >= 1 && n <= tabs.length) {
+        e.preventDefault();
+        select(n - 1, { focus: true });
+      }
+    });
+
+    drawAll();
+    if ('ResizeObserver' in window) {
+      let raf = 0;
+      const ro = new ResizeObserver(() => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(drawAll);
+      });
+      topos.forEach((topo) => topo && ro.observe(topo.querySelector('.topo-grid')));
+    } else {
+      window.addEventListener('resize', drawAll);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+    window.addEventListener('load', drawAll, { once: true });
+    document.addEventListener('langchange', () => requestAnimationFrame(drawAll));
+
+    // Packets only animate while the explorer is on screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entries) => {
+          onScreen = entries[0].isIntersecting;
+          syncPlayback();
+        },
+        { rootMargin: '80px 0px' }
+      ).observe(root);
+    } else {
+      onScreen = true;
+      syncPlayback();
+    }
+
+    projectsUI = {
+      // Called by the section reveal: hide the first diagram so it can pop in.
+      prepareIntro() {
+        const panel = panels[current];
+        if (!panel) return;
+        gsap.set(panel.querySelectorAll('.tnode'), { autoAlpha: 0 });
+        gsap.set(panel.querySelectorAll('.topo-wires, .tgroup'), { autoAlpha: 0 });
+      },
+      playIntro() {
+        const panel = panels[current];
+        if (!panel) return;
+        const svg = svgOf(current);
+        if (svg && typeof svg.setCurrentTime === 'function') svg.setCurrentTime(0);
+        gsap.fromTo(panel.querySelectorAll('.tnode'), { autoAlpha: 0, y: 12, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.07, clearProps: 'transform' });
+        gsap.to(panel.querySelectorAll('.topo-wires, .tgroup'), { autoAlpha: 1, duration: 0.6, delay: 0.25, ease: 'power1.out' });
+      },
+    };
   }
 
   /* ---------------------------------------------------------
@@ -240,8 +565,7 @@
       const label = sec.querySelector('.section-label');
       const subtitle = sec.querySelector('.section-subtitle');
       const items = sec.querySelectorAll('[data-reveal]');
-      const rows = sec.querySelectorAll('[data-reveal-row]');
-      const rowBodies = sec.querySelectorAll('[data-reveal-row] .proj-body-inner');
+      const explorer = sec.id === 'projects' ? projectsUI : null;
       const treeItems = sec.querySelectorAll('.tree li');
 
       // Initial (hidden) state — opacity only, so content stays in the a11y tree.
@@ -249,8 +573,7 @@
       gsap.set([title, label, subtitle].filter(Boolean), { opacity: 0 });
       gsap.set([label, subtitle].filter(Boolean), { y: 8 });
       gsap.set(items, { opacity: 0, y: 26 });
-      gsap.set(rows, { opacity: 0, x: -12 });
-      gsap.set(rowBodies, { clipPath: 'inset(0% 0% 100% 0%)' });
+      if (explorer) explorer.prepareIntro();
       gsap.set(treeItems, { opacity: 0, x: -8 });
 
       ScrollTrigger.create({
@@ -290,10 +613,7 @@
           if (items.length) {
             tl.to(items, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }, '<0.1');
           }
-          if (rows.length) {
-            tl.to(rows, { opacity: 1, x: 0, duration: 0.35, stagger: 0.1, ease: 'power2.out', clearProps: 'transform' }, '<0.15');
-            tl.to(rowBodies, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, stagger: 0.12, ease: 'power2.out', clearProps: 'clipPath' }, '<0.1');
-          }
+          if (explorer) tl.add(() => explorer.playIntro(), '<0.3');
           if (treeItems.length) {
             tl.to(treeItems, { opacity: 1, x: 0, duration: 0.22, stagger: 0.016, ease: 'power1.out', clearProps: 'transform' }, '<0.1');
           }

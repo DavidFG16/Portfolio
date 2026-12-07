@@ -80,6 +80,17 @@ const translations = {
     proj1Short: 'A Boto3 script that provisions EC2 instances behind an Application Load Balancer.',
     proj2Short: 'Every push builds a Docker image and ships it to Amazon ECR.',
     proj3Short: 'This site: no frameworks, containerized with Docker + Nginx, shipped by CI/CD.',
+    // Projects TUI explorer (repo list + topology)
+    projTablistLabel: 'Project repositories',
+    projPaneLegend: 'legend',
+    projPaneTopo: 'topology',
+    projLegendFlow: 'data flow',
+    projLegendProv: 'provisions',
+    projLegendScope: 'scope',
+    projKeysHint: '<kbd>↑↓</kbd> select · <kbd>1-3</kbd> jump · <kbd>↵</kbd> open repo',
+    topoClient: 'client',
+    topoScan: 'security scan',
+    topoLive: 'live',
 
     // Skills
     skillsLabel: 'Tech Stack',
@@ -253,6 +264,17 @@ const translations = {
     proj1Short: 'Script en Boto3 que levanta instancias EC2 detrás de un Application Load Balancer.',
     proj2Short: 'Cada push construye una imagen Docker y la publica en Amazon ECR.',
     proj3Short: 'Este sitio: sin frameworks, en contenedor Docker + Nginx y desplegado con CI/CD.',
+    // Explorador TUI de proyectos (lista de repos + topología)
+    projTablistLabel: 'Repositorios de proyectos',
+    projPaneLegend: 'leyenda',
+    projPaneTopo: 'topología',
+    projLegendFlow: 'flujo de datos',
+    projLegendProv: 'aprovisiona',
+    projLegendScope: 'ámbito',
+    projKeysHint: '<kbd>↑↓</kbd> elegir · <kbd>1-3</kbd> saltar · <kbd>↵</kbd> abrir repo',
+    topoClient: 'cliente',
+    topoScan: 'escaneo de seguridad',
+    topoLive: 'en vivo',
 
     // Skills
     skillsLabel: 'Stack Tecnológico',
